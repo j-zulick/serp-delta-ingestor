@@ -1,6 +1,6 @@
 # SERP Delta Ingestor
 
-Ingest saved search captures, compare organic rankings and AI Overview citations, and prepare a page revision for editorial review.
+Turn saved search captures into an evidence-backed editorial queue, or compare two captures and prepare a page revision.
 
 ## Run the agent
 
@@ -16,7 +16,33 @@ Supply a JSON object with `search` and `brief`. Use `fixtures/features.json` for
 
 Record AI Overview coverage separately in `search.feature_before` and `search.feature_after`. Use `{ "state": "observed", "links": [...] }` for a captured citation list, `{ "state": "absent" }` for verified absence, and `{ "state": "unknown" }` when coverage is uncertain. Missing coverage holds the review.
 
-Open `dashboard/index.html` and use **Load agent receipt** to view the JSON output. `node bin/review.mjs input.json` retains the raw comparator and brief contract.
+## Review a saved history
+
+Run `npm run agent --silent -- --history-demo` for a sustained change, an isolated fluctuation, and a coverage hold. The demo uses synthetic data and runs locally without keys.
+
+Supply `{ "history": { "captures": [...] } }` to the CLI or MCP tool. Each entry uses the same organic fields as a pair capture, plus a unique lowercase `id` and an optional `feature` object for AI Overview coverage. Put a recorded session in `context.session`. Add `history.briefs` as an optional list of `{ context, brief }` objects to attach the existing brief input to a matching search context. [Example input](fixtures/history.json)
+
+A batch accepts up to 48 captures across at most 12 contexts. Query, engine, provider, market, device, location, language, depth, and session must match within a context. An unrecorded session stays separate from a recorded value. Each context uses its latest three distinct observation times. Identical normalized captures at the same time count once, even with different IDs. Conflicting captures at a decision-window timestamp hold the item.
+
+| Queue decision | Rule |
+| --- | --- |
+| Review | The same URL shows the same directional rank or citation change against the baseline in both follow-ups. Both comparisons have complete organic and known AI Overview coverage. |
+| Watch | The three captures are comparable and a change appears only once or the two follow-ups show no changes. |
+| Needs another capture | Fewer than three distinct observations, conflicting timestamps, mismatched provider settings, incomplete organic coverage, or unknown AI Overview coverage. |
+
+Organic and AI Overview comparison counts are independent. An explicitly absent AI Overview can establish a citation removal. Missing features, missing citation lists, and unknown coverage cannot establish a removal. Each change describes what appeared in the saved observations. An evidence-backed brief still needs a human reviewer. Missing or insufficient brief evidence holds the proposal.
+
+Open `dashboard/index.html` to see the demo queue. Select an item to inspect its captures, observed changes, and cited before-and-after copy. **Download review packet** exports that item's evidence and decision as JSON. Use **Load receipt or review packet** to replay a saved queue, pair receipt, or exported packet. `node bin/review.mjs input.json` returns the plain pair report or queue.
+
+## Import SerpVet history
+
+Pass a saved single-engine `serp` history response in `history.serpvet.payload`, with the known capture depth and market in `history.serpvet.depth` and `history.serpvet.market`. The adapter uses the saved search ID, query, engine, device, location, language, session, and timestamp. [SerpVet search guide](https://github.com/j-zulick/serpvet/blob/main/docs/SEARCH.md)
+
+History rows contain metadata. Supply the corresponding saved results and coverage as optional `history.serpvet.evidence` entries with `id`, `organic_coverage`, `results`, and `feature`. Each result uses SerpVet's saved `url`, `title`, per-engine `ranks`, and `segment: "organic"`. The adapter uses that engine's rank and holds missing evidence. Provider-level success and zero omitted AI Overview blocks do not establish capture coverage or verified AI Overview absence. For multi-engine exports, supply normalized captures with explicit per-engine context and coverage. [Sanitized SerpVet fixture](fixtures/serpvet-history.json)
+
+```sh
+npm run agent --silent -- fixtures/serpvet-history.json
+```
 
 ## Features
 
@@ -35,4 +61,4 @@ The default coordinator uses code to determine role eligibility and execution or
 
 ## Verify
 
-Run `npm run build`, `git diff --exit-code`, and `npm test`. Run `bash tools/check-dashboard.sh` on a Chrome-capable runner to verify the comparison and hold views. The release workflow packages the source archive, a local demo receipt, and SHA-256 checksums, plus the self-contained browser demo.
+Run `npm run build`, `git diff --exit-code`, and `npm test`. Run `bash tools/check-dashboard.sh` on a Chrome-capable runner to verify the comparison and hold views. The release workflow packages the exact main commit, self-contained dashboard, keyless history receipt, and SHA-256 checksums. It replays the dashboard and receipt from signed-out downloads.

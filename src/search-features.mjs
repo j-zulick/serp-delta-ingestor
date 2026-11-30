@@ -1,7 +1,7 @@
 import { reviewSerp } from "./serp.mjs";
 import { textValue, webUrl } from "./feed.mjs";
 
-function savedFeature(snapshot, partial) {
+export function savedFeature(snapshot, partial = false) {
   const state = snapshot?.state ?? "unknown";
   if (!["observed", "absent", "unknown"].includes(state)) throw new TypeError("Invalid feature observation state");
   const links = snapshot?.links ?? [];

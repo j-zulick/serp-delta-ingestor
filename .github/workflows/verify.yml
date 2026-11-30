@@ -26,35 +26,35 @@ jobs:
           npm run build
           git diff --exit-code
           npm test
-      - name: Exercise the browser demo
-        run: bash tools/check-dashboard.sh
       - name: Package the exact source and agent proof
         run: |
-          node tools/agent.mjs > "$RUNNER_TEMP/verification-receipt.json"
-          node -e 'const r = require(process.argv[1]); if (r.result === null || !r.trace.length) process.exit(1)' "$RUNNER_TEMP/verification-receipt.json"
-          git archive --format=tar --prefix=serp-delta-ingestor/ HEAD | gzip -n > "$RUNNER_TEMP/serp-delta-ingestor-0.2.0.tar.gz"
+          npm run agent --silent -- --history-demo > "$RUNNER_TEMP/verification-receipt.json"
+          node -e 'const r = require(process.argv[1]); if (r.status !== "queue_ready" || !r.trace.length || !Object.values(r.result.counts).every(count => count === 1)) process.exit(1)' "$RUNNER_TEMP/verification-receipt.json"
+          git archive --format=tar --prefix=serp-delta-ingestor/ HEAD | gzip -n > "$RUNNER_TEMP/serp-delta-ingestor-0.3.0.tar.gz"
           cp dashboard/index.html "$RUNNER_TEMP/serp-delta-ingestor-dashboard.html"
           cd "$RUNNER_TEMP"
-          sha256sum serp-delta-ingestor-0.2.0.tar.gz verification-receipt.json serp-delta-ingestor-dashboard.html > SHA256SUMS
+          sha256sum serp-delta-ingestor-0.3.0.tar.gz verification-receipt.json serp-delta-ingestor-dashboard.html > SHA256SUMS
+      - name: Exercise the packaged dashboard and receipt
+        run: bash tools/check-dashboard.sh "$RUNNER_TEMP/serp-delta-ingestor-dashboard.html" "$RUNNER_TEMP/verification-receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: verified-release
           if-no-files-found: error
           path: |
-            ${{ runner.temp }}/serp-delta-ingestor-0.2.0.tar.gz
+            ${{ runner.temp }}/serp-delta-ingestor-0.3.0.tar.gz
             ${{ runner.temp }}/verification-receipt.json
             ${{ runner.temp }}/SHA256SUMS
             ${{ runner.temp }}/serp-delta-ingestor-dashboard.html
 
   release:
     needs: verify
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_commit != ''
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_commit != ''))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
     concurrency:
-      group: release-v0.2.0
+      group: release-v0.3.0
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -65,5 +65,11 @@ jobs:
       - name: Verify and publish
         env:
           GH_TOKEN: ${{ github.token }}
-          PUBLISH_COMMIT: ${{ inputs.publish_commit }}
-        run: bash tools/release.sh release-assets
+          PUBLISH_COMMIT: ${{ inputs.publish_commit || github.sha }}
+        run: |
+          tag_sha=$(git ls-remote origin refs/tags/v0.3.0 | cut -f 1)
+          if [[ -n "$tag_sha" && "$tag_sha" != "$GITHUB_SHA" && "$GITHUB_EVENT_NAME" == push ]]; then
+            echo "v0.3.0 is already published at $tag_sha"
+            exit 0
+          fi
+          bash tools/release.sh release-assets

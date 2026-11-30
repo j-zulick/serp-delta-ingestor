@@ -15,8 +15,9 @@ trap 'rm -rf "$scratch"' EXIT
 dashboard=${1:-dashboard/index.html}
 receipt=${2:-"$scratch/verification-receipt.json"}
 if [[ "$#" == 0 ]]; then
-  npm run agent --silent > "$receipt"
+  npm run agent --silent -- --history-demo > "$receipt"
 fi
+npm run agent --silent > "$scratch/pair-receipt.json"
 node --input-type=module - "$scratch/held-input.json" <<'JS'
 import { writeFileSync } from "node:fs";
 import { workflow } from "./src/agent-workflow.mjs";
@@ -25,10 +26,10 @@ input.search.after.coverage = "partial";
 writeFileSync(process.argv[2], JSON.stringify(input));
 JS
 npm run agent --silent -- "$scratch/held-input.json" > "$scratch/held-receipt.json"
-node --input-type=module - "$scratch/check.html" "$dashboard" "$receipt" "$scratch/held-receipt.json" <<'JS'
+node --input-type=module - "$scratch/check.html" "$dashboard" "$receipt" "$scratch/held-receipt.json" "$scratch/pair-receipt.json" <<'JS'
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename } from "node:path";
-const [output, dashboard, ready, held] = process.argv.slice(2);
+const [output, dashboard, history, held, ready] = process.argv.slice(2);
 const html = readFileSync(dashboard, "utf8");
 const quoted = text => JSON.stringify(text).replaceAll("<", "\\u003c");
 const test = `<script type="module">
@@ -37,6 +38,10 @@ const test = `<script type="module">
   const input = document.querySelector("#upload");
   const source = document.querySelector("#source");
   const require = (value, label) => { if (!value) throw new Error("dashboard smoke failed: " + label); };
+  function choose(element, value) {
+    element.value = value;
+    element.dispatchEvent(new Event("change"));
+  }
   function verifyReady() {
     require(report.dataset.status === "ready_for_review", "ready to review");
     require(report.querySelectorAll("tbody tr").length === 3, "ranking changes");
@@ -60,13 +65,54 @@ const test = `<script type="module">
     await changed;
     require(source.textContent === "Loaded report · " + name, "receipt loaded through file input");
   }
+  async function verifyQueue() {
+    require(report.dataset.status === "queue_ready", "queue loaded");
+    const picker = document.querySelector("#queue-item");
+    const detail = document.querySelector(".queue-detail");
+    require(picker.options.length === 3, "three demo decisions");
+    require(detail.dataset.decision === "review", "sustained item flagged");
+    require(detail.textContent.includes("Editorial approval: pending human review."), "approval remains human");
+    require(detail.querySelector("figure .pair").textContent.includes("Inspect the mirror fasteners"), "proposed copy");
+    require(detail.querySelector("figure .pair").textContent.includes("Check the mirror assembly"), "existing copy");
+    require(detail.querySelector("blockquote").textContent.includes("Inspect the mirror fasteners"), "cited excerpt");
+    require(detail.textContent.includes("inspection-1") && detail.textContent.includes("2 complete pairs"), "decision evidence");
+    const capture = detail.querySelector(".queue-captures summary");
+    require(capture.textContent.includes("inspection-1"), "inspectable baseline");
+    capture.click();
+    require(capture.parentElement.open && capture.parentElement.textContent.includes("Verified absent"), "baseline coverage revealed");
+    const create = URL.createObjectURL;
+    const click = HTMLAnchorElement.prototype.click;
+    let blob;
+    try {
+      URL.createObjectURL = value => { blob = value; return "blob:fixture"; };
+      HTMLAnchorElement.prototype.click = function () { require(this.download === "serp-delta-review.json", "packet filename"); };
+      detail.querySelector("button").click();
+    } finally {
+      URL.createObjectURL = create;
+      HTMLAnchorElement.prototype.click = click;
+    }
+    const packet = await blob.text();
+    const parsed = JSON.parse(packet);
+    require(parsed.schema === "serp-delta-editorial-packet/1" && parsed.rule.id === "same-direction-twice", "portable packet");
+    require(parsed.item.capture_ids.length === 3 && parsed.item.captures[0].coverage === "complete" &&
+      parsed.item.approval.status === "pending_human_review" &&
+      parsed.item.proposal.sections[0].citations.length, "exported capture IDs, coverage, approval, and excerpt");
+    choose(picker, "1");
+    require(detail.dataset.decision === "watch", "isolated item watched");
+    choose(picker, "2");
+    require(detail.dataset.decision === "needs_another_capture" &&
+      detail.textContent.includes("unknown coverage"), "incomplete item held");
+    await upload(packet, "review-packet.json");
+    require(document.querySelector("#queue-item").options.length === 1 &&
+      document.querySelector(".queue-detail").dataset.decision === "review", "portable packet replayed");
+  }
+  await verifyQueue();
+  choose(select, "ready");
   verifyReady();
-  select.value = "coverage";
-  select.dispatchEvent(new Event("change"));
+  choose(select, "coverage");
   require(report.dataset.status === "held", "coverage example held");
   require(report.textContent.includes("incomplete coverage"), "coverage example reason");
-  select.value = "context";
-  select.dispatchEvent(new Event("change"));
+  choose(select, "context");
   require(report.textContent.includes("different search settings"), "context example reason");
   await upload(${quoted(readFileSync(ready, "utf8"))}, ${quoted(basename(ready))});
   verifyReady();
@@ -74,6 +120,8 @@ const test = `<script type="module">
   require(report.dataset.status === "held", "loaded receipt held");
   require(report.textContent.includes("incomplete coverage"), "loaded receipt hold reason");
   require(!report.querySelector("tbody tr"), "held receipt hides ranking deltas");
+  await upload(${quoted(readFileSync(history, "utf8"))}, ${quoted(basename(history))});
+  await verifyQueue();
   document.body.dataset.smoke = "passed";
 </script>`;
 writeFileSync(output, html.replace("</body>", () => test + "</body>"));
