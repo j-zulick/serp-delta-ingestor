@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare saved search results and review cited copy changes side by side.">
+  <title>SERP Delta Ingestor</title>
+  <style>
+:root{color-scheme:light;--ink:#182b28;--muted:#4c625c;--accent:#176254;--line:#cfdad3;--page:#f4f6ef;--paper:#fff;--quiet:#eaf2ec;--held:#774017;--held-bg:#fff1db}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:clamp(24px,5vw,68px)}
+header{border-top:5px solid var(--accent);padding:36px 0 24px}
+h1{font:600 clamp(2.5rem,6vw,4.8rem)/1 Georgia,serif;letter-spacing:-.055em;margin:0 0 18px}
+h2{font:600 1.6rem/1.2 Georgia,serif;margin:0 0 14px}
+h3{font-size:1rem;margin:0 0 8px}
+p{margin:0 0 12px}
+header p,.muted,#source,caption{color:var(--muted)}
+.controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:14px 24px;padding:17px 20px;background:var(--quiet);border:1px solid var(--line);border-radius:10px}
+.controls label{display:grid;gap:5px;font-size:.86rem;font-weight:650}
+select,input{max-width:100%;font:inherit}
+select,input::file-selector-button{padding:8px;min-height:37px;background:var(--paper);border:1px solid var(--line);border-radius:5px;color:var(--ink)}
+#source{margin:0;padding-bottom:6px;font-size:.86rem}
+#report{display:grid;gap:16px;padding-top:22px}
+.panel{min-width:0;padding:clamp(15px,3vw,26px);background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.decision{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 14px}
+.decision h2,.decision p{margin:0}
+.state{font-weight:700;color:var(--accent)}
+.held{color:var(--held);background:var(--held-bg)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.pair>div{min-width:0;background:var(--quiet);padding:14px}
+.pair>div+div{background:var(--paper)}
+.pair p,.pair ul{margin:0}
+a{color:var(--accent);overflow-wrap:anywhere;text-underline-offset:2px}
+table{border-collapse:collapse;width:100%;min-width:360px;text-align:left;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);padding:9px 7px;overflow-wrap:anywhere}
+th:first-child{width:52%}
+th:not(:first-child),td:not(:first-child){font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto}
+section ul{padding-left:19px}
+section figure{margin:15px 0 0}
+blockquote{margin:7px 0;border-left:3px solid var(--line);padding-left:12px}
+.copy{white-space:pre-wrap}
+@media(max-width:620px){.pair{grid-template-columns:1fr}.controls{align-items:stretch}.controls label{width:100%}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SERP Delta Ingestor</h1>
+      <p>Compare two saved search results pages and review the cited changes to your copy.</p>
+    </header>
+    <section class="controls" aria-label="Report input">
+      <label>Example
+        <select id="sample">
+          <option value="ready">Comparable captures</option>
+          <option value="coverage">Partial coverage</option>
+          <option value="context">Different devices</option>
+        </select>
+      </label>
+      <label>Load agent receipt <input id="upload" type="file" accept=".json,application/json"></label>
+      <p id="source" role="status"></p>
+    </section>
+    <div id="report" aria-live="polite"></div>
+  </main>
+  <script type="application/json" id="examples">{"ready":{"status":"ready_for_review","findings":{"status":"compared","organic":{"status":"compared","before":"2026-11-24T12:00:00.000Z","after":"2026-11-25T12:00:00.000Z","changes":[{"type":"moved","url":"https://search.example/b","before":2,"after":1},{"type":"entered","url":"https://search.example/a-v2","after":2},{"type":"left","url":"https://search.example/a","before":1}]},"before":{"state":"observed","links":["https://search.example/a"],"related":["cargo storage"],"questions":[]},"after":{"state":"observed","links":["https://search.example/b"],"related":[],"questions":["What is a cargo panel?"]},"citations_added":["https://search.example/b"],"citations_removed":["https://search.example/a"]},"proposal":{"artifact":"editorial_brief","revision":"r1","title":"Inspection reference refresh","sections":[{"heading":"Inspection","status":"supported_passage","citations":[{"id":"inspection","key":"sample-manual/atlas-2025/inspection","source_id":"sample-manual","title":"inspection","url":"https://docs.example/inspection","observed_at":"2026-11-24T12:00:00.000Z","quote":"Inspect the mirror fasteners after removing the storage cover.","start":0,"end":62,"score":3}],"before_text":"Check the mirror assembly during inspection.","proposed_text":"Inspect the mirror fasteners after removing the storage cover."}],"schema":{"@context":"https://schema.org","@type":"Article","@id":"https://editorial.example/inspection#main","url":"https://editorial.example/inspection","headline":"A fictional vehicle inspection walkthrough","description":"Example page for evidence review and JSON-LD.","datePublished":"2026-11-25T15:00:00.000Z","dateModified":"2026-11-25T15:00:00.000Z","author":{"@type":"Organization","name":"Example Editorial","url":"https://editorial.example/about"},"image":["https://editorial.example/image.jpg"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://editorial.example/inspection"}},"status":"ready_for_review"}},"coverage":{"status":"held","findings":{"status":"held","reason":"incomplete_coverage","organic":{"status":"held","reason":"incomplete_coverage","changes":[]},"before":{"state":"observed","links":["https://search.example/a"],"related":["cargo storage"],"questions":[]},"after":{"state":"observed","links":["https://search.example/b"],"related":[],"questions":["What is a cargo panel?"]}},"proposal":{"artifact":"editorial_brief","revision":"r1","title":"Inspection reference refresh","sections":[{"heading":"Inspection","status":"supported_passage","citations":[{"id":"inspection","key":"sample-manual/atlas-2025/inspection","source_id":"sample-manual","title":"inspection","url":"https://docs.example/inspection","observed_at":"2026-11-24T12:00:00.000Z","quote":"Inspect the mirror fasteners after removing the storage cover.","start":0,"end":62,"score":3}],"before_text":"Check the mirror assembly during inspection.","proposed_text":"Inspect the mirror fasteners after removing the storage cover."}],"schema":{"@context":"https://schema.org","@type":"Article","@id":"https://editorial.example/inspection#main","url":"https://editorial.example/inspection","headline":"A fictional vehicle inspection walkthrough","description":"Example page for evidence review and JSON-LD.","datePublished":"2026-11-25T15:00:00.000Z","dateModified":"2026-11-25T15:00:00.000Z","author":{"@type":"Organization","name":"Example Editorial","url":"https://editorial.example/about"},"image":["https://editorial.example/image.jpg"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://editorial.example/inspection"}},"status":"ready_for_review"}},"context":{"status":"held","findings":{"status":"held","reason":"context_mismatch","organic":{"status":"held","reason":"context_mismatch","changes":[]},"before":{"state":"observed","links":["https://search.example/a"],"related":["cargo storage"],"questions":[]},"after":{"state":"observed","links":["https://search.example/b"],"related":[],"questions":["What is a cargo panel?"]}},"proposal":{"artifact":"editorial_brief","revision":"r1","title":"Inspection reference refresh","sections":[{"heading":"Inspection","status":"supported_passage","citations":[{"id":"inspection","key":"sample-manual/atlas-2025/inspection","source_id":"sample-manual","title":"inspection","url":"https://docs.example/inspection","observed_at":"2026-11-24T12:00:00.000Z","quote":"Inspect the mirror fasteners after removing the storage cover.","start":0,"end":62,"score":3}],"before_text":"Check the mirror assembly during inspection.","proposed_text":"Inspect the mirror fasteners after removing the storage cover."}],"schema":{"@context":"https://schema.org","@type":"Article","@id":"https://editorial.example/inspection#main","url":"https://editorial.example/inspection","headline":"A fictional vehicle inspection walkthrough","description":"Example page for evidence review and JSON-LD.","datePublished":"2026-11-25T15:00:00.000Z","dateModified":"2026-11-25T15:00:00.000Z","author":{"@type":"Organization","name":"Example Editorial","url":"https://editorial.example/about"},"image":["https://editorial.example/image.jpg"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://editorial.example/inspection"}},"status":"ready_for_review"}}}</script>
+  <script>
+const samples = JSON.parse(document.querySelector("#examples").textContent);
+const source = document.querySelector("#source");
+const view = document.querySelector("#report");
+const reasons = {
+  context_mismatch: "The captures used different search settings.",
+  incomplete_coverage: "One or both captures have incomplete coverage.",
+  nonincreasing_observation_time: "The second capture must be newer than the first.",
+  feature_coverage_unknown: "AI Overview coverage could not be verified.",
+};
+const labels = { moved: "Moved", entered: "Entered", left: "Left" };
+
+function node(tag, text, className) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (className) e.className = className;
+  return e;
+}
+
+function link(url) {
+  const text = typeof url === "string" ? url : "";
+  try {
+    const parsed = new URL(text);
+    if (!["http:", "https:"].includes(parsed.protocol) || parsed.username || parsed.password) return node("span", text);
+    const anchor = node("a", text);
+    anchor.href = parsed.href;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    return anchor;
+  } catch {
+    return node("span", text);
+  }
+}
+
+function panel(title) {
+  const e = node("section", undefined, "panel");
+  e.append(node("h2", title));
+  return e;
+}
+
+function columns(beforeTitle, afterTitle, before, after) {
+  const grid = node("div", undefined, "pair");
+  for (const [title, body] of [[beforeTitle, before], [afterTitle, after]]) {
+    const col = node("div");
+    col.append(node("h3", title), body);
+    grid.append(col);
+  }
+  return grid;
+}
+
+function rankPanel(findings) {
+  const e = panel("Organic rankings");
+  const organic = findings.organic;
+  if (organic.status !== "compared") {
+    e.append(node("p", "Ranking changes are held for this pair.", "muted"));
+    return e;
+  }
+  const scroll = node("div", undefined, "table-scroll");
+  const dates = node("p", organic.before + " → " + organic.after, "muted");
+  const table = node("table");
+  const head = table.createTHead().insertRow();
+  for (const label of ["Page", "Before", "After", "Change"]) {
+    const th = node("th", label);
+    th.scope = "col";
+    head.append(th);
+  }
+  const rows = table.createTBody();
+  for (const change of organic.changes) {
+    const row = rows.insertRow();
+    row.insertCell().append(link(change.url));
+    row.insertCell().textContent = change.before ?? "—";
+    row.insertCell().textContent = change.after ?? "—";
+    row.insertCell().textContent = labels[change.type] ?? change.type;
+  }
+  if (!organic.changes.length) {
+    const cell = rows.insertRow().insertCell();
+    cell.colSpan = 4;
+    cell.textContent = "No changes in the saved rankings.";
+  }
+  scroll.append(table);
+  e.append(dates, scroll);
+  return e;
+}
+
+function citationList(links, empty) {
+  if (!links?.length) return node("p", empty, "muted");
+  const list = node("ul");
+  for (const url of links) {
+    const item = node("li");
+    item.append(link(url));
+    list.append(item);
+  }
+  return list;
+}
+
+function featurePanel(findings) {
+  const e = panel("AI Overview citations");
+  if (findings.status !== "compared") {
+    e.append(node("p", "Citation changes are held for this pair.", "muted"));
+    return e;
+  }
+  e.append(columns("Before only · removed", "After only · added",
+    citationList(findings.citations_removed, "No verified removals."),
+    citationList(findings.citations_added, "No verified additions.")));
+  return e;
+}
+
+function proposalPanel(proposal) {
+  const e = panel("Editorial copy");
+  e.append(node("p", proposal.title, "muted"));
+  for (const section of proposal.sections) {
+    const figure = node("figure");
+    figure.append(node("h3", section.heading), columns(
+      "Before · existing copy", "After · proposed copy",
+      node("p", section.before_text ?? "Existing copy was not supplied.", section.before_text ? "copy" : "muted"),
+      node("p", section.proposed_text ?? "The supplied evidence does not support a draft.", section.proposed_text ? "copy" : "muted"),
+    ));
+    for (const citation of section.citations ?? []) {
+      const quote = node("blockquote", citation.quote);
+      const caption = node("figcaption");
+      caption.append(link(citation.url));
+      figure.append(quote, caption);
+    }
+    e.append(figure);
+  }
+  return e;
+}
+
+function reportFrom(value) {
+  if (Array.isArray(value) && value.length === 1) value = value[0];
+  const rawItems = value?.data?.resultData?.runData?.["Evaluate sample"]?.[0]?.data?.main?.[0];
+  if (Array.isArray(rawItems) && rawItems.length === 1) value = rawItems[0];
+  const report = value?.schema === "portfolio-agent-run/1" ? value.result : value?.json ?? value;
+  if (!["ready_for_review", "held"].includes(report?.status) ||
+      !Array.isArray(report.findings?.organic?.changes) || !Array.isArray(report.proposal?.sections)) {
+    throw new Error("Choose a SERP report or an agent receipt.");
+  }
+  return report;
+}
+
+function render(value, label) {
+  const report = reportFrom(value);
+  const ready = report.status === "ready_for_review";
+  const gate = panel(ready ? "Ready for review" : "Review held");
+  gate.classList.add("decision", ready ? "state" : "held");
+  gate.append(node("p", ready ? "Review the proposed copy against the cited evidence." :
+    reasons[report.findings.reason] ?? "One or more sections need stronger evidence."));
+  view.replaceChildren(gate, rankPanel(report.findings), featurePanel(report.findings), proposalPanel(report.proposal));
+  view.dataset.status = report.status;
+  source.textContent = label;
+}
+
+document.querySelector("#sample").addEventListener("change", event => {
+  render(samples[event.target.value], "Synthetic automotive example");
+});
+document.querySelector("#upload").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 1024 * 1024) throw new Error("Choose a JSON report of 1 MB or less.");
+    render(JSON.parse(await file.text()), "Loaded report · " + file.name);
+  } catch (error) {
+    view.replaceChildren();
+    delete view.dataset.status;
+    source.textContent = error.message;
+  } finally {
+    event.target.value = "";
+  }
+});
+render(samples.ready, "Synthetic automotive example");
+</script>
+</body>
+</html>

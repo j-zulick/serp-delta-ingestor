@@ -1,0 +1,27 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { searchEditorialReview } from "../src/content-work.mjs";
+
+const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+const input = {
+  search: JSON.parse(await read("fixtures/features.json")),
+  brief: JSON.parse(await read("fixtures/brief.json")),
+};
+const coverage = structuredClone(input);
+coverage.search.after.coverage = "partial";
+const context = structuredClone(input);
+context.search.after.context.device = "mobile";
+context.search.after.payload.search_parameters.device = "mobile";
+const reports = JSON.stringify({
+  ready: searchEditorialReview(input),
+  coverage: searchEditorialReview(coverage),
+  context: searchEditorialReview(context),
+}).replaceAll("<", "\\u003c");
+const [template, style, script] = await Promise.all(
+  ["tools/dashboard/template.html", "tools/dashboard/style.css", "tools/dashboard/app.js"].map(read),
+);
+const html = template
+  .replace("<!-- DASHBOARD_STYLE -->", () => `<style>\n${style}</style>`)
+  .replace("<!-- DASHBOARD_REPORTS -->", () => `<script type="application/json" id="examples">${reports}</script>`)
+  .replace("<!-- DASHBOARD_SCRIPT -->", () => `<script>\n${script}</script>`);
+await mkdir(new URL("../dashboard/", import.meta.url), { recursive: true });
+await writeFile(new URL("../dashboard/index.html", import.meta.url), html);

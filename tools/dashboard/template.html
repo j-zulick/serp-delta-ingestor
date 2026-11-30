@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare saved search results and review cited copy changes side by side.">
+  <title>SERP Delta Ingestor</title>
+  <!-- DASHBOARD_STYLE -->
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SERP Delta Ingestor</h1>
+      <p>Compare two saved search results pages and review the cited changes to your copy.</p>
+    </header>
+    <section class="controls" aria-label="Report input">
+      <label>Example
+        <select id="sample">
+          <option value="ready">Comparable captures</option>
+          <option value="coverage">Partial coverage</option>
+          <option value="context">Different devices</option>
+        </select>
+      </label>
+      <label>Load agent receipt <input id="upload" type="file" accept=".json,application/json"></label>
+      <p id="source" role="status"></p>
+    </section>
+    <div id="report" aria-live="polite"></div>
+  </main>
+  <!-- DASHBOARD_REPORTS -->
+  <!-- DASHBOARD_SCRIPT -->
+</body>
+</html>

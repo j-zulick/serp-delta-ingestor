@@ -1,0 +1,16 @@
+{
+  "name": "serp-delta-ingestor",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node bin/review.mjs",
+    "build": "node tools/build-dashboard.mjs",
+    "test": "node --test",
+    "agent": "node tools/agent.mjs",
+    "mcp": "node tools/agent.mjs --mcp"
+  }
+}
