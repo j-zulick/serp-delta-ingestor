@@ -8,19 +8,24 @@ import { serveMcp } from "../src/agent-harness/mcp.mjs";
 
 try {
   const { values, positionals } = parseArgs({
-    options: { mcp: { type: "boolean" }, help: { type: "boolean" }, model: { type: "string" } },
+    options: {
+      mcp: { type: "boolean" }, help: { type: "boolean" }, model: { type: "string" },
+      "history-demo": { type: "boolean" },
+    },
     allowPositionals: true,
   });
   if (values.help) {
-    process.stdout.write("Usage: node tools/agent.mjs [input.json|-] [--model MODEL]\n"
-      + "Without input, run the bundled demo. Use --mcp for a local tools server.\n");
+    process.stdout.write("Usage: node tools/agent.mjs [input.json|-|--history-demo] [--model MODEL]\n"
+      + "Without input, run the bundled pair demo. Use --mcp for a local tools server.\n");
   } else if (values.mcp) {
-    if (positionals.length || values.model !== undefined) throw new TypeError("Use --mcp on its own");
+    if (positionals.length || values.model !== undefined || values["history-demo"]) throw new TypeError("Use --mcp on its own");
     await serveMcp(workflow);
   } else {
     if (positionals.length > 1) throw new TypeError("Supply one input JSON file or - for stdin");
     const [path] = positionals;
-    const input = path ? await readJson(path === "-" ? process.stdin : createReadStream(path)) : await workflow.demo();
+    if (path && values["history-demo"]) throw new TypeError("Use --history-demo without an input file");
+    const input = path ? await readJson(path === "-" ? process.stdin : createReadStream(path))
+      : values["history-demo"] ? await workflow.historyDemo() : await workflow.demo();
     const chooseOrder = values.model === undefined ? undefined
       : openAIPlanner({ model: values.model, apiKey: process.env.OPENAI_API_KEY });
     const report = await runWorkflow(workflow, input, { chooseOrder });

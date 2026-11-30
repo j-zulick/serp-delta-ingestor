@@ -1,3 +1,10 @@
+# 0.3.0
+
+- Add a keyless review queue for repeated saved SERP captures and preserve the pair workflow.
+- Group by capture context, deduplicate saved observations, and explain review, watch, and capture holds using the latest three observation times.
+- Inspect both coverage channels, the recorded ranking and citation changes, and the supporting editorial excerpts in the standalone dashboard. Download and replay a portable review packet.
+- Import single-engine SerpVet history with optional saved result and coverage evidence, verified with sanitized offline fixtures.
+
 # 0.2.0
 
 Code-first agent release for SERP Delta Ingestor. Adds a coordinator, bounded worker roles, a replayable JSON receipt, an MCP tool and optional model ordering. The verified agent path runs without workflow orchestration setup.

@@ -1,0 +1,82 @@
+{
+  "history": {
+    "serpvet": {
+      "market": "us",
+      "depth": 3,
+      "payload": {
+        "status": "ok",
+        "query": "sample inspection",
+        "searches": [
+          {
+            "id": 43,
+            "source": "serp",
+            "query": "sample inspection",
+            "engines": "google",
+            "device": "desktop",
+            "location": null,
+            "language": "en",
+            "session": "signed_out",
+            "fetched_at": "2000-01-03T12:00:00.000Z",
+            "status": "ok",
+            "label": null,
+            "coverage": { "results": 1 },
+            "engine_outcomes": { "google": { "state": "results" } },
+            "left_out": { "ai_overview": 0 }
+          },
+          {
+            "id": 42,
+            "source": "serp",
+            "query": "sample inspection",
+            "engines": "google",
+            "device": "desktop",
+            "location": null,
+            "language": "en",
+            "session": "signed_out",
+            "fetched_at": "2000-01-02T12:00:00.000Z",
+            "status": "ok",
+            "label": null,
+            "coverage": { "results": 1 },
+            "engine_outcomes": { "google": { "state": "results" } },
+            "left_out": { "ai_overview": 0 }
+          },
+          {
+            "id": 41,
+            "source": "serp",
+            "query": "sample inspection",
+            "engines": "google",
+            "device": "desktop",
+            "location": null,
+            "language": "en",
+            "session": "signed_out",
+            "fetched_at": "2000-01-01T12:00:00.000Z",
+            "status": "ok",
+            "label": null,
+            "coverage": { "results": 1 },
+            "engine_outcomes": { "google": { "state": "results" } },
+            "left_out": { "ai_overview": 1 }
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": 41,
+          "organic_coverage": "complete",
+          "results": [{ "fused_rank": 1, "url": "https://search.example/overview", "title": "Overview", "ranks": { "google": 1 }, "segment": "organic" }],
+          "feature": { "state": "observed", "links": ["https://search.example/overview"] }
+        },
+        {
+          "id": 42,
+          "organic_coverage": "complete",
+          "results": [{ "fused_rank": 1, "url": "https://search.example/guide", "title": "Guide", "ranks": { "google": 1 }, "segment": "organic" }],
+          "feature": { "state": "absent" }
+        },
+        {
+          "id": 43,
+          "organic_coverage": "complete",
+          "results": [{ "fused_rank": 1, "url": "https://search.example/guide", "title": "Guide", "ranks": { "google": 1 }, "segment": "organic" }],
+          "feature": { "state": "absent" }
+        }
+      ]
+    }
+  }
+}

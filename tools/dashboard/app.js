@@ -8,6 +8,18 @@ const reasons = {
   feature_coverage_unknown: "AI Overview coverage could not be verified.",
 };
 const labels = { moved: "Moved", entered: "Entered", left: "Left" };
+const decisions = { review: "Review", watch: "Watch", needs_another_capture: "Needs another capture" };
+const historyReasons = {
+  sustained_change: "The same change appeared in both follow-ups.",
+  isolated_change: "Changes appeared, but none repeated across both follow-ups.",
+  no_observed_change: "The two follow-ups matched the baseline.",
+  insufficient_observations: "The rule requires three distinct observations.",
+  incomplete_organic_coverage: "At least one organic comparison lacks complete coverage.",
+  unknown_ai_overview_coverage: "At least one AI Overview comparison has unknown coverage.",
+  provider_context_mismatch: "At least one provider response disagrees with its declared search settings.",
+  conflicting_capture_time: "Different captures share a timestamp in this decision window.",
+};
+const featureStates = { observed: "Observed", absent: "Verified absent", unknown: "Unknown" };
 
 function node(tag, text, className) {
   const e = document.createElement(tag);
@@ -125,20 +137,128 @@ function proposalPanel(proposal) {
   return e;
 }
 
+function capturePanel(item) {
+  const e = panel("Saved captures");
+  e.classList.add("queue-captures");
+  const used = new Set(item.capture_ids);
+  for (const capture of item.captures) {
+    const details = node("details", undefined, "capture");
+    details.append(node("summary", capture.id + " · " + capture.observed_at + (used.has(capture.id) ? " · decision window" : "")));
+    details.append(node("p", "Organic coverage: " + capture.coverage + " · AI Overview: " + featureStates[capture.feature.state]));
+    const ranks = node("ol");
+    for (const result of capture.results) {
+      const row = node("li");
+      row.value = result.rank;
+      row.append(link(result.url));
+      ranks.append(row);
+    }
+    details.append(ranks, node("h3", "Saved AI Overview citation links"),
+      citationList(capture.feature.links, "No citation links recorded."));
+    e.append(details);
+  }
+  return e;
+}
+
+function observationsPanel(item) {
+  const e = panel("Observed changes");
+  const list = node("ul");
+  for (const signal of item.signals) {
+    const row = node("li");
+    const channel = signal.kind === "organic" ? "Organic rank" : "AI Overview citation";
+    row.append(channel + " · " + signal.direction + " · " + signal.count + " follow-up(s) · ", link(signal.url),
+      " · " + signal.capture_ids.join(", "));
+    list.append(row);
+  }
+  e.append(list.children.length ? list : node("p", "No changes established in the available comparisons.", "muted"));
+  for (const pair of item.comparisons) {
+    const details = node("details", undefined, "capture");
+    details.append(node("summary", pair.before_id + " → " + pair.after_id), rankPanel({ organic: pair.organic }),
+      featurePanel({ status: pair.ai_overview.status, citations_added: pair.ai_overview.added, citations_removed: pair.ai_overview.removed }));
+    e.append(details);
+  }
+  return e;
+}
+
+function downloadPacket(rule, item) {
+  const packet = { schema: "serp-delta-editorial-packet/1", rule, item };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(packet, null, 2) + "\n"], { type: "application/json" }));
+  const anchor = node("a");
+  anchor.href = url;
+  anchor.download = "serp-delta-review.json";
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function renderQueue(queue) {
+  if (!queue.rule?.description || !queue.items?.length || queue.items.some(item =>
+    !decisions[item.decision] || !Array.isArray(item.captures) || !Array.isArray(item.capture_ids) ||
+    !Array.isArray(item.signals) || !Array.isArray(item.comparisons) || !item.context || !item.approval || !item.counts)) {
+    throw new Error("Choose a valid capture history receipt or review packet.");
+  }
+  const navigation = panel("Editorial review queue");
+  const totals = Object.entries(decisions).map(([key, caption]) =>
+    caption + " " + queue.items.filter(item => item.decision === key).length);
+  navigation.append(node("p", totals.join(" · ")), node("p", queue.rule.description, "muted"));
+  const field = node("label", "Inspect queue item", "queue-picker");
+  const select = node("select");
+  select.id = "queue-item";
+  for (const [index, item] of queue.items.entries()) {
+    const caption = item.context.query + " · " + item.context.device + " · " + decisions[item.decision];
+    const option = node("option", caption);
+    option.value = String(index);
+    select.append(option);
+  }
+  field.append(select);
+  navigation.append(field);
+  const detail = node("div", undefined, "queue-detail");
+  function inspect() {
+    const item = queue.items[Number(select.value)];
+    detail.dataset.decision = item.decision;
+    const decision = panel(decisions[item.decision]);
+    const { context, counts } = item;
+    decision.append(node("p", historyReasons[item.reason] ?? item.reason),
+      node("p", [context.query, context.provider, context.engine, context.device, context.market,
+        context.location ?? "Location unspecified", context.language, context.session ?? "Session unrecorded",
+        "Top " + context.depth].join(" · "), "muted"),
+      node("p", counts.captures + " distinct captures · " + counts.duplicates + " duplicates · " + counts.window +
+        " in window · " + counts.organic_comparisons + " organic comparisons · " + counts.ai_overview_comparisons +
+        " AI Overview comparisons · " + counts.comparable_pairs + " complete pairs"));
+    if (item.approval.status === "pending_human_review") {
+      decision.append(node("p", "Editorial approval: pending human review.", "state"));
+    } else if (item.approval.status === "held_for_evidence") {
+      decision.append(node("p", "Editorial approval: held until supporting excerpts are available.", "held"));
+    }
+    const exportButton = node("button", "Download review packet");
+    exportButton.type = "button";
+    exportButton.addEventListener("click", () => downloadPacket(queue.rule, item));
+    decision.append(exportButton);
+    detail.replaceChildren(decision, observationsPanel(item), capturePanel(item));
+    if (item.proposal) detail.append(proposalPanel(item.proposal));
+  }
+  select.addEventListener("change", inspect);
+  inspect();
+  view.replaceChildren(navigation, detail);
+  view.dataset.status = "queue_ready";
+}
+
 function reportFrom(value) {
   if (Array.isArray(value) && value.length === 1) value = value[0];
   const rawItems = value?.data?.resultData?.runData?.["Evaluate sample"]?.[0]?.data?.main?.[0];
   if (Array.isArray(rawItems) && rawItems.length === 1) value = rawItems[0];
-  const report = value?.schema === "portfolio-agent-run/1" ? value.result : value?.json ?? value;
-  if (!["ready_for_review", "held"].includes(report?.status) ||
-      !Array.isArray(report.findings?.organic?.changes) || !Array.isArray(report.proposal?.sections)) {
-    throw new Error("Choose a SERP report or an agent receipt.");
-  }
-  return report;
+  return value?.schema === "portfolio-agent-run/1" ? value.result : value?.json ?? value;
 }
 
 function render(value, label) {
   const report = reportFrom(value);
+  if (report?.schema === "serp-delta-review-queue/1" || report?.schema === "serp-delta-editorial-packet/1") {
+    renderQueue(report.schema === "serp-delta-editorial-packet/1" ? { rule: report.rule, items: [report.item] } : report);
+    source.textContent = label;
+    return;
+  }
+  if (!["ready_for_review", "held"].includes(report?.status) ||
+      !Array.isArray(report.findings?.organic?.changes) || !Array.isArray(report.proposal?.sections)) {
+    throw new Error("Choose a SERP report, agent receipt, or review packet.");
+  }
   const ready = report.status === "ready_for_review";
   const gate = panel(ready ? "Ready for review" : "Review held");
   gate.classList.add("decision", ready ? "state" : "held");
@@ -156,7 +276,7 @@ document.querySelector("#upload").addEventListener("change", async event => {
   const file = event.target.files[0];
   if (!file) return;
   try {
-    if (file.size > 1024 * 1024) throw new Error("Choose a JSON report of 1 MB or less.");
+    if (file.size > 8 * 1024 * 1024) throw new Error("Choose a JSON report of 8 MB or less.");
     render(JSON.parse(await file.text()), "Loaded report · " + file.name);
   } catch (error) {
     view.replaceChildren();
@@ -166,4 +286,4 @@ document.querySelector("#upload").addEventListener("change", async event => {
     event.target.value = "";
   }
 });
-render(samples.ready, "Synthetic automotive example");
+render(samples.history, "Synthetic automotive example");

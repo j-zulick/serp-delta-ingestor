@@ -1,15 +1,18 @@
 import { textValue, timestamp, webUrl } from "./feed.mjs";
 
-class SavedSerpApiContextMismatch extends TypeError {}
+export class SavedSerpApiContextMismatch extends TypeError {}
 
-function readContext(context) {
+export function readContext(context) {
   const fields = ["provider", "engine", "query", "market", "location", "language", "device"];
-  const clean = Object.fromEntries(fields.map(key => [key, textValue(context?.[key], key, 180)]));
+  const clean = Object.fromEntries(fields.map(key => [
+    key, key === "location" && context?.location === null ? null : textValue(context?.[key], key, 180),
+  ]));
   if (!["desktop", "mobile", "tablet"].includes(clean.device)) throw new TypeError("Invalid search device");
   if (!Number.isInteger(context.depth) || context.depth < 1 || context.depth > 100) {
     throw new TypeError("Invalid search depth");
   }
-  return { ...clean, depth: context.depth };
+  const session = context.session == null ? {} : { session: textValue(context.session, "session", 80) };
+  return { ...clean, depth: context.depth, ...session };
 }
 
 export function normalizeSnapshot(input) {

@@ -10,8 +10,14 @@ p{margin:0 0 12px}
 header p,.muted,#source,caption{color:var(--muted)}
 .controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:14px 24px;padding:17px 20px;background:var(--quiet);border:1px solid var(--line);border-radius:10px}
 .controls label{display:grid;gap:5px;font-size:.86rem;font-weight:650}
-select,input{max-width:100%;font:inherit}
-select,input::file-selector-button{padding:8px;min-height:37px;background:var(--paper);border:1px solid var(--line);border-radius:5px;color:var(--ink)}
+select,input,button{max-width:100%;font:inherit}
+select,input::file-selector-button,button{padding:8px;min-height:37px;background:var(--paper);border:1px solid var(--line);border-radius:5px;color:var(--ink)}
+button,summary{cursor:pointer}
+.queue-picker{display:grid;gap:5px;justify-items:start}
+.queue-detail{display:grid;gap:16px}
+.capture{padding:10px 0;border-top:1px solid var(--line)}
+.capture summary{font-weight:600}
+.capture[open] summary{margin-bottom:10px}
 #source{margin:0;padding-bottom:6px;font-size:.86rem}
 #report{display:grid;gap:16px;padding-top:22px}
 .panel{min-width:0;padding:clamp(15px,3vw,26px);background:var(--paper);border:1px solid var(--line);border-radius:10px}

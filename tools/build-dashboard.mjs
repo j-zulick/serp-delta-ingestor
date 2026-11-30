@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { searchEditorialReview } from "../src/content-work.mjs";
+import { reviewCaptureHistory } from "../src/capture-history.mjs";
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const input = {
@@ -12,6 +13,7 @@ const context = structuredClone(input);
 context.search.after.context.device = "mobile";
 context.search.after.payload.search_parameters.device = "mobile";
 const reports = JSON.stringify({
+  history: reviewCaptureHistory(JSON.parse(await read("fixtures/history.json"))),
   ready: searchEditorialReview(input),
   coverage: searchEditorialReview(coverage),
   context: searchEditorialReview(context),
