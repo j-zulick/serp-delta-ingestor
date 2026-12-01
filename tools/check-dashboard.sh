@@ -33,6 +33,11 @@ const [output, dashboard, history, held, ready] = process.argv.slice(2);
 const html = readFileSync(dashboard, "utf8");
 const quoted = text => JSON.stringify(text).replaceAll("<", "\\u003c");
 const test = `<script type="module">
+  window.addEventListener("error", event => { document.body.dataset.smokeError = event.message; });
+  window.addEventListener("unhandledrejection", event => {
+    document.body.dataset.smokeError = event.reason?.message ?? String(event.reason);
+  });
+  document.body.dataset.smokePhase = "brake-pad case";
   const report = document.querySelector("#report");
   const select = document.querySelector("#sample");
   const input = document.querySelector("#upload");
@@ -121,6 +126,7 @@ const test = `<script type="module">
       detail.textContent.includes("unknown coverage"), "brake-pad coverage hold");
   }
   verifyBrakePads();
+  document.body.dataset.smokePhase = "legacy receipt and packet";
   choose(select, "history");
   await verifyQueue();
   choose(select, "ready");
@@ -138,6 +144,7 @@ const test = `<script type="module">
   require(!report.querySelector("tbody tr"), "held receipt hides ranking deltas");
   await upload(${quoted(readFileSync(history, "utf8"))}, ${quoted(basename(history))});
   verifyBrakePads();
+  document.body.dataset.smokePhase = "record approval";
   choose(document.querySelector("#queue-item"), "0");
   const form = document.querySelector(".editorial-handoff form");
   form.querySelector("input").value = "Demo editor";
@@ -174,15 +181,18 @@ const test = `<script type="module">
     }
     return blob.text();
   }
+  document.body.dataset.smokePhase = "export approval and page";
   const exportedPage = await exported("Download updated page", "serp-delta-updated-page.html");
   require(exportedPage.includes("separate line items"), "updated HTML retains the approved copy");
   const handoff = await exported("Download editorial handoff", "serp-delta-review.json");
   const saved = JSON.parse(handoff);
   require(saved.decision_receipt.decision === "approve" && saved.applied_page.sections[0].text.includes("separate line items") &&
     saved.item.proposal.sections[0].citations[0].quote === saved.applied_page.sections[0].text, "export binds exact evidence and edit");
+  document.body.dataset.smokePhase = "replay approval";
   await upload(handoff, "approved-handoff.json");
   await decisionVisible("approve");
   require(report.textContent.includes("Updated page preview"), "reopened decision replays the approved page");
+  document.body.dataset.smokePhase = "reject stale revision";
   saved.item.proposal.revision = "stale-r2";
   await upload(JSON.stringify(saved), "stale-handoff.json");
   await decisionVisible("held");
@@ -192,8 +202,7 @@ const test = `<script type="module">
 </script>`;
 writeFileSync(output, html.replace("</body>", () => test + "</body>"));
 JS
-flags=(--headless --disable-background-networking --disable-extensions --no-first-run --virtual-time-budget=5000 --dump-dom)
+flags=(--headless --disable-background-networking --disable-extensions --no-first-run)
 if [[ "${CI:-}" == true ]]; then flags+=(--no-sandbox --disable-dev-shm-usage); fi
-"$CHROME" "${flags[@]}" --user-data-dir="$scratch/profile" "file://$scratch/check.html" > "$scratch/dom.html"
-node -e 'const html = require("node:fs").readFileSync(process.argv[1], "utf8"); if (!html.includes("<body data-smoke=\"passed\">")) process.exit(1);' "$scratch/dom.html"
-echo 'Dashboard smoke passed'
+page=$(node --input-type=module -e 'import { pathToFileURL } from "node:url"; console.log(pathToFileURL(process.argv[1]).href);' "$scratch/check.html")
+node tools/run-dashboard-browser.mjs "$CHROME" "$scratch/profile" "$page" "${flags[@]}"
