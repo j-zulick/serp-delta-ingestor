@@ -1,3 +1,10 @@
+# 1.0.0
+
+- Record a local editorial approval, revision request, or dismissal for the brake-pad case.
+- Bind the decision to the target page, base revision, current copy, and draft SHA-256.
+- Export and replay the editorial handoff and download the approved local page. Hold the preview when the page revision or copy changes.
+- Preserve the keyless case, CLI contracts, and read-only MCP review tool.
+
 # 0.4.0
 
 - Add a keyless brake-pad case study based on an attributed Ahrefs observation and synthetic replay captures.

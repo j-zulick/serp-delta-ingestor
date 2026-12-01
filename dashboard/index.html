@@ -48,6 +48,11 @@ section figure{margin:15px 0 0}
 blockquote{margin:7px 0;border-left:3px solid var(--line);padding-left:12px}
 .copy{white-space:pre-wrap}
 @media(max-width:620px){.pair{grid-template-columns:1fr}.controls{align-items:stretch}.controls label{width:100%}th,td{padding:6px 4px}}
+
+.editorial-handoff form { display: grid; gap: .65rem; margin-bottom: 1rem; }
+.editorial-handoff label { display: grid; gap: .25rem; }
+.editorial-handoff input, .editorial-handoff textarea { width: 100%; padding: .5rem; font: inherit; }
+.editorial-handoff [aria-live] > button { margin-block: .5rem; }
 </style>
 </head>
 <body>
@@ -73,6 +78,90 @@ blockquote{margin:7px 0;border-left:3px solid var(--line);padding-left:12px}
   </main>
   <script type="application/json" id="examples">{"brake_pads":{"schema":"serp-delta-review-queue/1","status":"queue_ready","rule":{"id":"same-direction-twice","window_captures":3,"required_followups":2,"description":"Use the latest three distinct capture times in one context. Compare the oldest with both later captures. Review when the same URL has the same directional change in both comparisons with complete organic and known AI Overview coverage."},"counts":{"review":1,"watch":1,"needs_another_capture":1},"items":[{"id":"context-d582e815303c7babbe4618d0","context":{"provider":"saved","engine":"google","query":"front brake pads","market":"us","location":"Example City","language":"en","device":"desktop","depth":3,"session":"signed_out"},"decision":"review","reason":"sustained_change","approval":{"status":"pending_human_review"},"counts":{"captures":3,"duplicates":0,"window":3,"organic_comparisons":2,"ai_overview_comparisons":2,"comparable_pairs":2},"capture_ids":["pads-1","pads-2","pads-3"],"captures":[{"id":"pads-1","observed_at":"2000-02-01T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://garage.example/guides/front-brake-pads","title":"Front brake pads demo"},{"rank":2,"url":"https://garage.example/catalog/brakes","title":"Brake catalogue demo"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"pads-2","observed_at":"2000-02-02T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://garage.example/guides/front-brake-pads","title":"Front brake pads demo"},{"rank":2,"url":"https://garage.example/catalog/brakes","title":"Brake catalogue demo"}],"feature":{"state":"observed","links":["https://garage.example/guides/front-brake-pads"],"related":["bicycle brake pads","front brake pads model selector"],"questions":["Can I drive my car with bad brake pads?","Can I just replace brake pads and not rotors?","How much does it cost to replace front brake pads?"]}},{"id":"pads-3","observed_at":"2000-02-03T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://garage.example/guides/front-brake-pads","title":"Front brake pads demo"},{"rank":2,"url":"https://garage.example/catalog/brakes","title":"Brake catalogue demo"}],"feature":{"state":"observed","links":["https://garage.example/guides/front-brake-pads"],"related":["bicycle brake pads","front brake pads model selector"],"questions":["Can I drive my car with bad brake pads?","Can I just replace brake pads and not rotors?","How much does it cost to replace front brake pads?"]}}],"comparisons":[{"before_id":"pads-1","after_id":"pads-2","organic":{"status":"compared","before":"2000-02-01T12:00:00.000Z","after":"2000-02-02T12:00:00.000Z","changes":[]},"ai_overview":{"status":"compared","added":["https://garage.example/guides/front-brake-pads"],"removed":[]}},{"before_id":"pads-1","after_id":"pads-3","organic":{"status":"compared","before":"2000-02-01T12:00:00.000Z","after":"2000-02-03T12:00:00.000Z","changes":[]},"ai_overview":{"status":"compared","added":["https://garage.example/guides/front-brake-pads"],"removed":[]}}],"signals":[{"kind":"ai_overview","url":"https://garage.example/guides/front-brake-pads","direction":"added","capture_ids":["pads-2","pads-3"],"count":2}],"proposal":{"artifact":"editorial_brief","revision":"demo-r1","title":"Front brake pads demo guide","sections":[{"heading":"Pads and rotors","status":"supported_passage","citations":[{"id":"front-service","key":"synthetic-service-record/demo-front-brakes/front-service","source_id":"synthetic-service-record","title":"Synthetic service record","url":"https://docs.example/front-service","observed_at":"2000-02-01T12:00:00.000Z","quote":"The synthetic service record lists front brake pads and rotors as separate line items.","start":0,"end":86,"score":7}],"before_text":"Open the demo record for front brake work.","proposed_text":"The synthetic service record lists front brake pads and rotors as separate line items."}],"schema":{"@context":"https://schema.org","@type":"Article","@id":"https://garage.example/guides/front-brake-pads#main","url":"https://garage.example/guides/front-brake-pads","headline":"Front brake pads demo guide","description":"Synthetic source review example.","datePublished":"2000-02-01T12:00:00.000Z","dateModified":"2000-02-01T12:00:00.000Z","author":{"@type":"Organization","name":"Example Garage"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://garage.example/guides/front-brake-pads"}},"status":"ready_for_review"},"opportunities":[{"kind":"people_also_ask","text":"Can I just replace brake pads and not rotors?","rationale":"The question fits the page scope, and the synthetic service record supports a lines-of-work clarification.","capture_ids":["pads-2","pads-3"],"disposition":"eligible","section":"Pads and rotors"},{"kind":"people_also_ask","text":"How much does it cost to replace front brake pads?","rationale":"The fixture has no pricing evidence.","capture_ids":["pads-2","pads-3"],"disposition":"requires_source"},{"kind":"people_also_ask","text":"Can I drive my car with bad brake pads?","rationale":"The fixture has no authoritative safety guidance.","capture_ids":["pads-2","pads-3"],"disposition":"requires_source"},{"kind":"related_search","text":"bicycle brake pads","rationale":"The page is about car brake pads.","capture_ids":["pads-2","pads-3"],"disposition":"out_of_scope"}]},{"id":"context-9ea1b61c99b92db650b5e173","context":{"provider":"saved","engine":"google","query":"How much does it cost to replace front brake pads?","market":"us","location":"Example City","language":"en","device":"desktop","depth":3,"session":"signed_out"},"decision":"watch","reason":"no_observed_change","approval":{"status":"not_requested"},"counts":{"captures":3,"duplicates":0,"window":3,"organic_comparisons":2,"ai_overview_comparisons":2,"comparable_pairs":2},"capture_ids":["cost-1","cost-2","cost-3"],"captures":[{"id":"cost-1","observed_at":"2000-02-01T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://garage.example/guides/front-brake-pads","title":"Front brake pads demo"},{"rank":2,"url":"https://garage.example/catalog/brakes","title":"Brake catalogue demo"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"cost-2","observed_at":"2000-02-02T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://garage.example/guides/front-brake-pads","title":"Front brake pads demo"},{"rank":2,"url":"https://garage.example/catalog/brakes","title":"Brake catalogue demo"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"cost-3","observed_at":"2000-02-03T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://garage.example/guides/front-brake-pads","title":"Front brake pads demo"},{"rank":2,"url":"https://garage.example/catalog/brakes","title":"Brake catalogue demo"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}}],"comparisons":[{"before_id":"cost-1","after_id":"cost-2","organic":{"status":"compared","before":"2000-02-01T12:00:00.000Z","after":"2000-02-02T12:00:00.000Z","changes":[]},"ai_overview":{"status":"compared","added":[],"removed":[]}},{"before_id":"cost-1","after_id":"cost-3","organic":{"status":"compared","before":"2000-02-01T12:00:00.000Z","after":"2000-02-03T12:00:00.000Z","changes":[]},"ai_overview":{"status":"compared","added":[],"removed":[]}}],"signals":[],"proposal":null},{"id":"context-30a990811c7867698f0aac71","context":{"provider":"saved","engine":"google","query":"Can I drive my car with bad brake pads?","market":"us","location":"Example City","language":"en","device":"desktop","depth":3,"session":"signed_out"},"decision":"needs_another_capture","reason":"unknown_ai_overview_coverage","approval":{"status":"not_requested"},"counts":{"captures":3,"duplicates":0,"window":3,"organic_comparisons":2,"ai_overview_comparisons":1,"comparable_pairs":1},"capture_ids":["question-1","question-2","question-3"],"captures":[{"id":"question-1","observed_at":"2000-02-01T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://garage.example/guides/front-brake-pads","title":"Front brake pads demo"},{"rank":2,"url":"https://garage.example/catalog/brakes","title":"Brake catalogue demo"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"question-2","observed_at":"2000-02-02T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://garage.example/guides/front-brake-pads","title":"Front brake pads demo"},{"rank":2,"url":"https://garage.example/catalog/brakes","title":"Brake catalogue demo"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"question-3","observed_at":"2000-02-03T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://garage.example/guides/front-brake-pads","title":"Front brake pads demo"},{"rank":2,"url":"https://garage.example/catalog/brakes","title":"Brake catalogue demo"}],"feature":{"state":"unknown","links":[],"related":[],"questions":[]}}],"comparisons":[{"before_id":"question-1","after_id":"question-2","organic":{"status":"compared","before":"2000-02-01T12:00:00.000Z","after":"2000-02-02T12:00:00.000Z","changes":[]},"ai_overview":{"status":"compared","added":[],"removed":[]}},{"before_id":"question-1","after_id":"question-3","organic":{"status":"compared","before":"2000-02-01T12:00:00.000Z","after":"2000-02-03T12:00:00.000Z","changes":[]},"ai_overview":{"status":"held","reason":"feature_coverage_unknown","added":[],"removed":[]}}],"signals":[],"proposal":null}]},"history":{"schema":"serp-delta-review-queue/1","status":"queue_ready","rule":{"id":"same-direction-twice","window_captures":3,"required_followups":2,"description":"Use the latest three distinct capture times in one context. Compare the oldest with both later captures. Review when the same URL has the same directional change in both comparisons with complete organic and known AI Overview coverage."},"counts":{"review":1,"watch":1,"needs_another_capture":1},"items":[{"id":"context-63b65f864a0d788514136d6b","context":{"provider":"saved","engine":"google","query":"sample vehicle inspection","market":"us","location":"Example City","language":"en","device":"desktop","depth":3,"session":"signed_out"},"decision":"review","reason":"sustained_change","approval":{"status":"pending_human_review"},"counts":{"captures":3,"duplicates":0,"window":3,"organic_comparisons":2,"ai_overview_comparisons":2,"comparable_pairs":2},"capture_ids":["inspection-1","inspection-2","inspection-3"],"captures":[{"id":"inspection-1","observed_at":"2000-01-01T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://search.example/overview","title":"overview"},{"rank":2,"url":"https://search.example/guide","title":"guide"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"inspection-2","observed_at":"2000-01-02T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://search.example/guide","title":"guide"},{"rank":2,"url":"https://search.example/overview","title":"overview"}],"feature":{"state":"observed","links":["https://search.example/guide"],"related":[],"questions":[]}},{"id":"inspection-3","observed_at":"2000-01-03T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://search.example/guide","title":"guide"},{"rank":2,"url":"https://search.example/overview","title":"overview"}],"feature":{"state":"observed","links":["https://search.example/guide"],"related":[],"questions":[]}}],"comparisons":[{"before_id":"inspection-1","after_id":"inspection-2","organic":{"status":"compared","before":"2000-01-01T12:00:00.000Z","after":"2000-01-02T12:00:00.000Z","changes":[{"type":"moved","url":"https://search.example/guide","before":2,"after":1},{"type":"moved","url":"https://search.example/overview","before":1,"after":2}]},"ai_overview":{"status":"compared","added":["https://search.example/guide"],"removed":[]}},{"before_id":"inspection-1","after_id":"inspection-3","organic":{"status":"compared","before":"2000-01-01T12:00:00.000Z","after":"2000-01-03T12:00:00.000Z","changes":[{"type":"moved","url":"https://search.example/guide","before":2,"after":1},{"type":"moved","url":"https://search.example/overview","before":1,"after":2}]},"ai_overview":{"status":"compared","added":["https://search.example/guide"],"removed":[]}}],"signals":[{"kind":"organic","url":"https://search.example/guide","direction":"improved","capture_ids":["inspection-2","inspection-3"],"count":2},{"kind":"organic","url":"https://search.example/overview","direction":"declined","capture_ids":["inspection-2","inspection-3"],"count":2},{"kind":"ai_overview","url":"https://search.example/guide","direction":"added","capture_ids":["inspection-2","inspection-3"],"count":2}],"proposal":{"artifact":"editorial_brief","revision":"r1","title":"Inspection reference refresh","sections":[{"heading":"Inspection","status":"supported_passage","citations":[{"id":"inspection","key":"sample-manual/atlas-2025/inspection","source_id":"sample-manual","title":"inspection","url":"https://docs.example/inspection","observed_at":"2026-11-24T12:00:00.000Z","quote":"Inspect the mirror fasteners after removing the storage cover.","start":0,"end":62,"score":3}],"before_text":"Check the mirror assembly during inspection.","proposed_text":"Inspect the mirror fasteners after removing the storage cover."}],"schema":{"@context":"https://schema.org","@type":"Article","@id":"https://editorial.example/inspection#main","url":"https://editorial.example/inspection","headline":"A fictional vehicle inspection walkthrough","description":"Example page for evidence review and JSON-LD.","datePublished":"2026-11-25T15:00:00.000Z","dateModified":"2026-11-25T15:00:00.000Z","author":{"@type":"Organization","name":"Example Editorial","url":"https://editorial.example/about"},"image":["https://editorial.example/image.jpg"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://editorial.example/inspection"}},"status":"ready_for_review"}},{"id":"context-d8128d4d66bfb2122cd6eeb3","context":{"provider":"saved","engine":"google","query":"sample maintenance checklist","market":"us","location":"Example City","language":"en","device":"desktop","depth":3,"session":"signed_out"},"decision":"watch","reason":"isolated_change","approval":{"status":"not_requested"},"counts":{"captures":3,"duplicates":0,"window":3,"organic_comparisons":2,"ai_overview_comparisons":2,"comparable_pairs":2},"capture_ids":["maintenance-1","maintenance-2","maintenance-3"],"captures":[{"id":"maintenance-1","observed_at":"2000-01-01T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://search.example/overview","title":"overview"},{"rank":2,"url":"https://search.example/guide","title":"guide"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"maintenance-2","observed_at":"2000-01-02T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://search.example/guide","title":"guide"},{"rank":2,"url":"https://search.example/overview","title":"overview"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"maintenance-3","observed_at":"2000-01-03T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://search.example/overview","title":"overview"},{"rank":2,"url":"https://search.example/guide","title":"guide"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}}],"comparisons":[{"before_id":"maintenance-1","after_id":"maintenance-2","organic":{"status":"compared","before":"2000-01-01T12:00:00.000Z","after":"2000-01-02T12:00:00.000Z","changes":[{"type":"moved","url":"https://search.example/guide","before":2,"after":1},{"type":"moved","url":"https://search.example/overview","before":1,"after":2}]},"ai_overview":{"status":"compared","added":[],"removed":[]}},{"before_id":"maintenance-1","after_id":"maintenance-3","organic":{"status":"compared","before":"2000-01-01T12:00:00.000Z","after":"2000-01-03T12:00:00.000Z","changes":[]},"ai_overview":{"status":"compared","added":[],"removed":[]}}],"signals":[{"kind":"organic","url":"https://search.example/guide","direction":"improved","capture_ids":["maintenance-2"],"count":1},{"kind":"organic","url":"https://search.example/overview","direction":"declined","capture_ids":["maintenance-2"],"count":1}],"proposal":null},{"id":"context-64ca33bb2c9b47676472976c","context":{"provider":"saved","engine":"google","query":"sample mirror care","market":"us","location":"Example City","language":"en","device":"desktop","depth":3,"session":"signed_out"},"decision":"needs_another_capture","reason":"unknown_ai_overview_coverage","approval":{"status":"not_requested"},"counts":{"captures":3,"duplicates":0,"window":3,"organic_comparisons":2,"ai_overview_comparisons":1,"comparable_pairs":1},"capture_ids":["mirror-1","mirror-2","mirror-3"],"captures":[{"id":"mirror-1","observed_at":"2000-01-01T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://search.example/overview","title":"overview"},{"rank":2,"url":"https://search.example/guide","title":"guide"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"mirror-2","observed_at":"2000-01-02T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://search.example/overview","title":"overview"},{"rank":2,"url":"https://search.example/guide","title":"guide"}],"feature":{"state":"absent","links":[],"related":[],"questions":[]}},{"id":"mirror-3","observed_at":"2000-01-03T12:00:00.000Z","coverage":"complete","results":[{"rank":1,"url":"https://search.example/overview","title":"overview"},{"rank":2,"url":"https://search.example/guide","title":"guide"}],"feature":{"state":"unknown","links":[],"related":[],"questions":[]}}],"comparisons":[{"before_id":"mirror-1","after_id":"mirror-2","organic":{"status":"compared","before":"2000-01-01T12:00:00.000Z","after":"2000-01-02T12:00:00.000Z","changes":[]},"ai_overview":{"status":"compared","added":[],"removed":[]}},{"before_id":"mirror-1","after_id":"mirror-3","organic":{"status":"compared","before":"2000-01-01T12:00:00.000Z","after":"2000-01-03T12:00:00.000Z","changes":[]},"ai_overview":{"status":"held","reason":"feature_coverage_unknown","added":[],"removed":[]}}],"signals":[],"proposal":null}]},"ready":{"status":"ready_for_review","findings":{"status":"compared","organic":{"status":"compared","before":"2026-11-24T12:00:00.000Z","after":"2026-11-25T12:00:00.000Z","changes":[{"type":"moved","url":"https://search.example/b","before":2,"after":1},{"type":"entered","url":"https://search.example/a-v2","after":2},{"type":"left","url":"https://search.example/a","before":1}]},"before":{"state":"observed","links":["https://search.example/a"],"related":["cargo storage"],"questions":[]},"after":{"state":"observed","links":["https://search.example/b"],"related":[],"questions":["What is a cargo panel?"]},"citations_added":["https://search.example/b"],"citations_removed":["https://search.example/a"]},"proposal":{"artifact":"editorial_brief","revision":"r1","title":"Inspection reference refresh","sections":[{"heading":"Inspection","status":"supported_passage","citations":[{"id":"inspection","key":"sample-manual/atlas-2025/inspection","source_id":"sample-manual","title":"inspection","url":"https://docs.example/inspection","observed_at":"2026-11-24T12:00:00.000Z","quote":"Inspect the mirror fasteners after removing the storage cover.","start":0,"end":62,"score":3}],"before_text":"Check the mirror assembly during inspection.","proposed_text":"Inspect the mirror fasteners after removing the storage cover."}],"schema":{"@context":"https://schema.org","@type":"Article","@id":"https://editorial.example/inspection#main","url":"https://editorial.example/inspection","headline":"A fictional vehicle inspection walkthrough","description":"Example page for evidence review and JSON-LD.","datePublished":"2026-11-25T15:00:00.000Z","dateModified":"2026-11-25T15:00:00.000Z","author":{"@type":"Organization","name":"Example Editorial","url":"https://editorial.example/about"},"image":["https://editorial.example/image.jpg"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://editorial.example/inspection"}},"status":"ready_for_review"}},"coverage":{"status":"held","findings":{"status":"held","reason":"incomplete_coverage","organic":{"status":"held","reason":"incomplete_coverage","changes":[]},"before":{"state":"observed","links":["https://search.example/a"],"related":["cargo storage"],"questions":[]},"after":{"state":"observed","links":["https://search.example/b"],"related":[],"questions":["What is a cargo panel?"]}},"proposal":{"artifact":"editorial_brief","revision":"r1","title":"Inspection reference refresh","sections":[{"heading":"Inspection","status":"supported_passage","citations":[{"id":"inspection","key":"sample-manual/atlas-2025/inspection","source_id":"sample-manual","title":"inspection","url":"https://docs.example/inspection","observed_at":"2026-11-24T12:00:00.000Z","quote":"Inspect the mirror fasteners after removing the storage cover.","start":0,"end":62,"score":3}],"before_text":"Check the mirror assembly during inspection.","proposed_text":"Inspect the mirror fasteners after removing the storage cover."}],"schema":{"@context":"https://schema.org","@type":"Article","@id":"https://editorial.example/inspection#main","url":"https://editorial.example/inspection","headline":"A fictional vehicle inspection walkthrough","description":"Example page for evidence review and JSON-LD.","datePublished":"2026-11-25T15:00:00.000Z","dateModified":"2026-11-25T15:00:00.000Z","author":{"@type":"Organization","name":"Example Editorial","url":"https://editorial.example/about"},"image":["https://editorial.example/image.jpg"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://editorial.example/inspection"}},"status":"ready_for_review"}},"context":{"status":"held","findings":{"status":"held","reason":"context_mismatch","organic":{"status":"held","reason":"context_mismatch","changes":[]},"before":{"state":"observed","links":["https://search.example/a"],"related":["cargo storage"],"questions":[]},"after":{"state":"observed","links":["https://search.example/b"],"related":[],"questions":["What is a cargo panel?"]}},"proposal":{"artifact":"editorial_brief","revision":"r1","title":"Inspection reference refresh","sections":[{"heading":"Inspection","status":"supported_passage","citations":[{"id":"inspection","key":"sample-manual/atlas-2025/inspection","source_id":"sample-manual","title":"inspection","url":"https://docs.example/inspection","observed_at":"2026-11-24T12:00:00.000Z","quote":"Inspect the mirror fasteners after removing the storage cover.","start":0,"end":62,"score":3}],"before_text":"Check the mirror assembly during inspection.","proposed_text":"Inspect the mirror fasteners after removing the storage cover."}],"schema":{"@context":"https://schema.org","@type":"Article","@id":"https://editorial.example/inspection#main","url":"https://editorial.example/inspection","headline":"A fictional vehicle inspection walkthrough","description":"Example page for evidence review and JSON-LD.","datePublished":"2026-11-25T15:00:00.000Z","dateModified":"2026-11-25T15:00:00.000Z","author":{"@type":"Organization","name":"Example Editorial","url":"https://editorial.example/about"},"image":["https://editorial.example/image.jpg"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://editorial.example/inspection"}},"status":"ready_for_review"}}}</script>
   <script>
+const editorialHandoff = (function createEditorialHandoff() {
+  const statuses = ["approve", "revise", "dismiss"];
+
+  async function sha256(value) {
+    const bytes = new TextEncoder().encode(JSON.stringify(value));
+    const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  function required(value, field, max) {
+    if (typeof value !== "string" || !value.trim() || value.length > max) {
+      throw new TypeError("Enter " + field + " using 1 to " + max + " characters.");
+    }
+    return value;
+  }
+
+  async function fingerprint(item) {
+    const { proposal } = item;
+    if (item.decision !== "review" || item.approval?.status !== "pending_human_review" ||
+        proposal?.status !== "ready_for_review" || !proposal.sections?.length) {
+      throw new TypeError("Only proposals ready for review support an editorial handoff.");
+    }
+    const page = new URL(proposal.schema?.url);
+    if (page.protocol !== "https:" || page.username || page.password) {
+      throw new TypeError("The proposal needs an HTTPS target page.");
+    }
+    const base_revision = required(proposal.revision, "a base revision", 64);
+    const draft = [];
+    const base = [];
+    for (const section of proposal.sections) {
+      const heading = required(section.heading, "a section heading", 180);
+      const prior = required(section.before_text, "existing copy", 4000);
+      const text = required(section.proposed_text, "proposed copy", 4000);
+      if (section.status !== "supported_passage" || !section.citations?.some(citation => citation.quote === text)) {
+        throw new TypeError("Each proposed section needs its supporting excerpt.");
+      }
+      draft.push({ heading, text });
+      base.push({ heading, text: prior });
+    }
+    const target_url = page.href;
+    const [base_sha256, draft_sha256] = await Promise.all([sha256(base), sha256(draft)]);
+    return { target_url, base_revision, base_sha256, draft_sha256, draft };
+  }
+
+  function readDecision({ decision, reviewer, rationale, recorded_at }) {
+    if (!statuses.includes(decision)) throw new TypeError("Choose an editorial decision.");
+    if (typeof recorded_at !== "string" || !Number.isFinite(Date.parse(recorded_at)) ||
+        new Date(recorded_at).toISOString() !== recorded_at) {
+      throw new TypeError("The decision needs a valid UTC timestamp.");
+    }
+    return {
+      decision,
+      reviewer: required(reviewer, "a reviewer label", 80),
+      rationale: required(rationale, "a rationale", 500),
+      recorded_at,
+    };
+  }
+
+  async function record(item, fields) {
+    const decision = readDecision({ ...fields, recorded_at: new Date().toISOString() });
+    const { draft: _draft, ...binding } = await fingerprint(item);
+    return { schema: "serp-delta-editorial-decision/1", ...decision, ...binding };
+  }
+
+  async function replay(item, receipt) {
+    if (receipt?.schema !== "serp-delta-editorial-decision/1") throw new TypeError("Choose a valid decision receipt.");
+    const { draft, ...binding } = await fingerprint(item);
+    if (Object.entries(binding).some(([key, value]) => receipt[key] !== value)) {
+      throw new TypeError("The target, base revision, or proposed copy changed. Record a new decision.");
+    }
+    const decision = readDecision(receipt);
+    if (decision.decision !== "approve") return null;
+    return {
+      artifact: "local_editorial_preview",
+      target_url: binding.target_url,
+      base_revision: binding.base_revision,
+      draft_sha256: binding.draft_sha256,
+      title: item.proposal.title,
+      sections: draft,
+    };
+  }
+
+  return { record, replay };
+})();
 const samples = JSON.parse(document.querySelector("#examples").textContent);
 const source = document.querySelector("#source");
 const view = document.querySelector("#report");
@@ -268,14 +357,118 @@ function observationsPanel(item) {
   return e;
 }
 
-function downloadPacket(rule, item) {
-  const packet = { schema: "serp-delta-editorial-packet/1", rule, item };
-  const url = URL.createObjectURL(new Blob([JSON.stringify(packet, null, 2) + "\n"], { type: "application/json" }));
+function download(filename, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const anchor = node("a");
   anchor.href = url;
-  anchor.download = "serp-delta-review.json";
+  anchor.download = filename;
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadPacket(rule, item, handoff = {}) {
+  const packet = { schema: "serp-delta-editorial-packet/1", rule, item, ...handoff };
+  download("serp-delta-review.json", JSON.stringify(packet, null, 2) + "\n", "application/json");
+}
+
+function pagePreview(page) {
+  const article = node("article");
+  article.append(node("h3", page.title));
+  for (const part of page.sections) {
+    article.append(node("h4", part.heading), node("p", part.text, "copy"));
+  }
+  return article;
+}
+
+function reviewDecisionPanel(rule, item, previous) {
+  const section = panel("Editorial handoff");
+  section.classList.add("editorial-handoff");
+  const form = node("form");
+  const reviewer = node("input");
+  reviewer.required = true;
+  reviewer.maxLength = 80;
+  const rationale = node("textarea");
+  rationale.required = true;
+  rationale.maxLength = 500;
+  const decision = node("select");
+  decision.required = true;
+  const placeholder = node("option", "Choose a decision");
+  placeholder.value = "";
+  placeholder.disabled = true;
+  placeholder.selected = true;
+  decision.append(placeholder);
+  for (const [value, title] of [["approve", "Approve"], ["revise", "Request revision"], ["dismiss", "Dismiss"]]) {
+    const option = node("option", title);
+    option.value = value;
+    decision.append(option);
+  }
+  for (const [caption, field] of [["Reviewer label", reviewer], ["Decision", decision], ["Rationale", rationale]]) {
+    const label = node("label", caption);
+    label.append(field);
+    form.append(label);
+  }
+  const submit = node("button", "Record decision");
+  submit.type = "submit";
+  form.append(submit);
+  const outcome = node("div");
+  outcome.setAttribute("aria-live", "polite");
+  section.append(form, outcome);
+  let operation = 0;
+
+  function show(receipt, page) {
+    const labels = { approve: "Approved", revise: "Revision requested", dismiss: "Dismissed" };
+    outcome.replaceChildren(node("p", labels[receipt.decision] + " · " + receipt.reviewer + " · " + receipt.recorded_at, "state"),
+      node("p", receipt.rationale),
+      node("p", "Base revision " + receipt.base_revision + " · Draft SHA-256 " + receipt.draft_sha256, "muted"));
+    const packet = node("button", "Download editorial handoff");
+    packet.addEventListener("click", () => downloadPacket(rule, item, { decision_receipt: receipt, applied_page: page }));
+    outcome.append(packet);
+    if (page) {
+      outcome.append(panel("Updated page preview"));
+      outcome.lastElementChild.append(pagePreview(page));
+      const exportPage = node("button", "Download updated page");
+      exportPage.addEventListener("click", () => download("serp-delta-updated-page.html",
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Editorial preview</title><body>" +
+        pagePreview(page).outerHTML + "</body></html>\n", "text/html"));
+      outcome.append(exportPage);
+    }
+    outcome.dataset.editorialDecision = receipt.decision;
+  }
+
+  async function loadReceipt(receipt) {
+    const request = ++operation;
+    try {
+      const page = await editorialHandoff.replay(item, receipt);
+      if (request === operation) show(receipt, page);
+    } catch (error) {
+      if (request !== operation) return;
+      outcome.replaceChildren(node("p", error.message, "held"));
+      outcome.dataset.editorialDecision = "held";
+    }
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    submit.disabled = true;
+    delete outcome.dataset.editorialDecision;
+    outcome.replaceChildren();
+    const request = ++operation;
+    try {
+      const receipt = await editorialHandoff.record(item, {
+        reviewer: reviewer.value, decision: decision.value, rationale: rationale.value,
+      });
+      if (request === operation) await loadReceipt(receipt);
+    } catch (error) {
+      if (request === operation) {
+        outcome.replaceChildren(node("p", error.message, "held"));
+        outcome.dataset.editorialDecision = "held";
+      }
+    } finally {
+      submit.disabled = false;
+    }
+  });
+  if (previous) void loadReceipt(previous);
+  return section;
 }
 
 function renderQueue(queue) {
@@ -324,6 +517,9 @@ function renderQueue(queue) {
     detail.replaceChildren(decision, observationsPanel(item), capturePanel(item));
     if (item.opportunities?.length) detail.append(opportunitiesPanel(item.opportunities));
     if (item.proposal) detail.append(proposalPanel(item.proposal));
+    if (item.approval.status === "pending_human_review" && item.proposal?.schema?.url) {
+      detail.append(reviewDecisionPanel(queue.rule, item, queue.decision_receipt));
+    }
   }
   select.addEventListener("change", inspect);
   inspect();
@@ -341,7 +537,7 @@ function reportFrom(value) {
 function render(value, label) {
   const report = reportFrom(value);
   if (report?.schema === "serp-delta-review-queue/1" || report?.schema === "serp-delta-editorial-packet/1") {
-    renderQueue(report.schema === "serp-delta-editorial-packet/1" ? { rule: report.rule, items: [report.item] } : report);
+    renderQueue(report.schema === "serp-delta-editorial-packet/1" ? { rule: report.rule, items: [report.item], decision_receipt: report.decision_receipt } : report);
     source.textContent = label;
     return;
   }
