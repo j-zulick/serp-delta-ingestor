@@ -27,13 +27,18 @@ jobs:
           git diff --exit-code
           npm test
       - name: Package the exact source and agent proof
+        id: package
         run: |
-          npm run agent --silent -- --history-demo > "$RUNNER_TEMP/verification-receipt.json"
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "archive=serp-delta-ingestor-$version.tar.gz" >> "$GITHUB_OUTPUT"
+          npm run agent --silent -- fixtures/brake-pad-case.json |
+            jq --arg id "$GITHUB_SHA" '.run_id = $id' > "$RUNNER_TEMP/verification-receipt.json"
           node -e 'const r = require(process.argv[1]); if (r.status !== "queue_ready" || !r.trace.length || !Object.values(r.result.counts).every(count => count === 1)) process.exit(1)' "$RUNNER_TEMP/verification-receipt.json"
-          git archive --format=tar --prefix=serp-delta-ingestor/ HEAD | gzip -n > "$RUNNER_TEMP/serp-delta-ingestor-0.3.0.tar.gz"
+          git archive --format=tar --prefix=serp-delta-ingestor/ HEAD | gzip -n > "$RUNNER_TEMP/serp-delta-ingestor-$version.tar.gz"
           cp dashboard/index.html "$RUNNER_TEMP/serp-delta-ingestor-dashboard.html"
           cd "$RUNNER_TEMP"
-          sha256sum serp-delta-ingestor-0.3.0.tar.gz verification-receipt.json serp-delta-ingestor-dashboard.html > SHA256SUMS
+          sha256sum "serp-delta-ingestor-$version.tar.gz" verification-receipt.json serp-delta-ingestor-dashboard.html > SHA256SUMS
       - name: Exercise the packaged dashboard and receipt
         run: bash tools/check-dashboard.sh "$RUNNER_TEMP/serp-delta-ingestor-dashboard.html" "$RUNNER_TEMP/verification-receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -41,7 +46,7 @@ jobs:
           name: verified-release
           if-no-files-found: error
           path: |
-            ${{ runner.temp }}/serp-delta-ingestor-0.3.0.tar.gz
+            ${{ runner.temp }}/${{ steps.package.outputs.archive }}
             ${{ runner.temp }}/verification-receipt.json
             ${{ runner.temp }}/SHA256SUMS
             ${{ runner.temp }}/serp-delta-ingestor-dashboard.html
@@ -54,10 +59,13 @@ jobs:
     permissions:
       contents: write
     concurrency:
-      group: release-v0.3.0
+      group: release-main
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: verified-release
@@ -67,9 +75,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PUBLISH_COMMIT: ${{ inputs.publish_commit || github.sha }}
         run: |
-          tag_sha=$(git ls-remote origin refs/tags/v0.3.0 | cut -f 1)
+          version=$(node -p 'require("./package.json").version')
+          tag_sha=$(git ls-remote origin "refs/tags/v$version" | cut -f 1)
           if [[ -n "$tag_sha" && "$tag_sha" != "$GITHUB_SHA" && "$GITHUB_EVENT_NAME" == push ]]; then
-            echo "v0.3.0 is already published at $tag_sha"
+            echo "v$version is already published at $tag_sha"
             exit 0
           fi
           bash tools/release.sh release-assets

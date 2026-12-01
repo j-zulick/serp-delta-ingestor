@@ -15,7 +15,7 @@ trap 'rm -rf "$scratch"' EXIT
 dashboard=${1:-dashboard/index.html}
 receipt=${2:-"$scratch/verification-receipt.json"}
 if [[ "$#" == 0 ]]; then
-  npm run agent --silent -- --history-demo > "$receipt"
+  npm run agent --silent -- fixtures/brake-pad-case.json > "$receipt"
 fi
 npm run agent --silent > "$scratch/pair-receipt.json"
 node --input-type=module - "$scratch/held-input.json" <<'JS'
@@ -106,6 +106,22 @@ const test = `<script type="module">
     require(document.querySelector("#queue-item").options.length === 1 &&
       document.querySelector(".queue-detail").dataset.decision === "review", "portable packet replayed");
   }
+  function verifyBrakePads() {
+    require(report.dataset.status === "queue_ready", "brake-pad queue loaded");
+    const detail = document.querySelector(".queue-detail");
+    require(detail.dataset.decision === "review" && detail.textContent.includes("pads-1"), "repeated case flagged");
+    require(detail.textContent.includes("AI Overview citation · added · 2 follow-up(s)"), "citation change shown");
+    require(detail.textContent.includes("People Also Ask · Relevant") &&
+      detail.textContent.includes("Related search · Excluded") &&
+      detail.textContent.includes("People Also Ask · Needs a source"), "editorial dispositions shown");
+    require(detail.querySelector("figure .pair").textContent.includes("separate line items"), "supported proposal shown");
+    const picker = document.querySelector("#queue-item");
+    choose(picker, "2");
+    require(detail.dataset.decision === "needs_another_capture" &&
+      detail.textContent.includes("unknown coverage"), "brake-pad coverage hold");
+  }
+  verifyBrakePads();
+  choose(select, "history");
   await verifyQueue();
   choose(select, "ready");
   verifyReady();
@@ -121,7 +137,7 @@ const test = `<script type="module">
   require(report.textContent.includes("incomplete coverage"), "loaded receipt hold reason");
   require(!report.querySelector("tbody tr"), "held receipt hides ranking deltas");
   await upload(${quoted(readFileSync(history, "utf8"))}, ${quoted(basename(history))});
-  await verifyQueue();
+  verifyBrakePads();
   document.body.dataset.smoke = "passed";
 </script>`;
 writeFileSync(output, html.replace("</body>", () => test + "</body>"));

@@ -3,8 +3,10 @@ set -euo pipefail
 
 repo=$GITHUB_REPOSITORY
 sha=$GITHUB_SHA
-tag=v0.3.0
-archive=serp-delta-ingestor-0.3.0.tar.gz
+version=$(node -p 'require("./package.json").version')
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+tag=v$version
+archive=serp-delta-ingestor-$version.tar.gz
 assets=$1
 files=("$archive" verification-receipt.json SHA256SUMS serp-delta-ingestor-dashboard.html)
 expected_assets=$(printf '%s\n' "${files[@]}" | jq -R . | jq -sc sort)
@@ -27,8 +29,12 @@ releases=$(gh api --paginate "repos/$repo/releases" |
   jq -sc --arg tag "$tag" '[.[][] | select(.tag_name == $tag)]')
 if [[ "$(jq length <<< "$releases")" == 0 ]]; then
   test -z "$(git ls-remote origin "refs/tags/$tag")"
-  awk '/^# 0\.2\.0$/{exit} {print}' CHANGELOG.md > "$scratch/notes.md"
-  gh release create "$tag" --repo "$repo" --target "$sha" --title 0.3.0 --draft \
+  awk -v version="$version" '
+    /^# / { if (found) exit; found = ($0 == "# " version) }
+    found { print }
+  ' CHANGELOG.md > "$scratch/notes.md"
+  test -s "$scratch/notes.md"
+  gh release create "$tag" --repo "$repo" --target "$sha" --title "$version" --draft \
     --notes-file "$scratch/notes.md" "${asset_paths[@]}"
 else
   test "$(jq length <<< "$releases")" = 1

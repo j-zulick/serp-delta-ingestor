@@ -1,0 +1,11 @@
+{
+  "source": "supplied example keywords",
+  "market": "us",
+  "target_url": "https://garage.example/guides/front-brake-pads",
+  "keywords": [
+    { "query": "front brake pads", "intent": "primary page topic" },
+    { "query": "How much does it cost to replace front brake pads?", "intent": "cost information" },
+    { "query": "Can I drive my car with bad brake pads?", "intent": "safety-sensitive question" },
+    { "query": "Can I just replace brake pads and not rotors?", "intent": "pads and rotors service scope" }
+  ]
+}
