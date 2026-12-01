@@ -200,9 +200,15 @@ const test = `<script type="module">
     !report.textContent.includes("Updated page preview"), "stale revision blocks the preview");
   document.body.dataset.smoke = "passed";
 </script>`;
-writeFileSync(output, html.replace("</body>", () => test + "</body>"));
+writeFileSync(output, html.replace(/<\/body>\s*<\/html>\s*$/i, closing => test + closing));
 JS
-flags=(--headless --disable-background-networking --disable-extensions --no-first-run)
+flags=(--headless --disable-background-networking --disable-extensions --no-first-run --virtual-time-budget=5000 --dump-dom)
 if [[ "${CI:-}" == true ]]; then flags+=(--no-sandbox --disable-dev-shm-usage); fi
-page=$(node --input-type=module -e 'import { pathToFileURL } from "node:url"; console.log(pathToFileURL(process.argv[1]).href);' "$scratch/check.html")
-node tools/run-dashboard-browser.mjs "$CHROME" "$scratch/profile" "$page" "${flags[@]}"
+"$CHROME" "${flags[@]}" --user-data-dir="$scratch/profile" "file://$scratch/check.html" > "$scratch/dom.html"
+node --input-type=module - "$scratch/dom.html" <<'JS'
+import { readFileSync } from "node:fs";
+const html = readFileSync(process.argv[2], "utf8");
+const body = html.match(/<body(?:\s[^>]*)?>/)?.[0] ?? "";
+if (!body.includes('data-smoke="passed"')) throw new Error("Dashboard smoke failed: " + body);
+console.log("Dashboard smoke passed");
+JS
