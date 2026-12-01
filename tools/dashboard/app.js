@@ -159,6 +159,20 @@ function capturePanel(item) {
   return e;
 }
 
+function opportunitiesPanel(rows) {
+  const section = panel("Editorial opportunities");
+  const statuses = {
+    eligible: "Relevant", out_of_scope: "Excluded", requires_source: "Needs a source", not_observed: "Unobserved",
+  };
+  for (const row of rows) {
+    const category = row.kind === "people_also_ask" ? "People Also Ask" : "Related search";
+    section.append(node("h3", row.text),
+      node("p", category + " · " + statuses[row.disposition] + " · " + row.rationale +
+        (row.capture_ids.length ? " Captures " + row.capture_ids.join(", ") + "." : "")));
+  }
+  return section;
+}
+
 function observationsPanel(item) {
   const e = panel("Observed changes");
   const list = node("ul");
@@ -233,6 +247,7 @@ function renderQueue(queue) {
     exportButton.addEventListener("click", () => downloadPacket(queue.rule, item));
     decision.append(exportButton);
     detail.replaceChildren(decision, observationsPanel(item), capturePanel(item));
+    if (item.opportunities?.length) detail.append(opportunitiesPanel(item.opportunities));
     if (item.proposal) detail.append(proposalPanel(item.proposal));
   }
   select.addEventListener("change", inspect);
@@ -286,4 +301,4 @@ document.querySelector("#upload").addEventListener("change", async event => {
     event.target.value = "";
   }
 });
-render(samples.history, "Synthetic automotive example");
+render(samples.brake_pads, "Synthetic brake-pad case study");

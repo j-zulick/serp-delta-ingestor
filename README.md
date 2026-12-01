@@ -2,6 +2,14 @@
 
 Turn saved search captures into an evidence-backed editorial queue, or compare two captures and prepare a page revision.
 
+## Brake-pad case study
+
+An Ahrefs comparison for **brakes** shows a page gaining an AI Overview citation while remaining visible organically. Replay a synthetic version to see how repeated observations become a cited editorial proposal, with excluded and held questions visible alongside it. [Observed example and Ahrefs MCP handoff](docs/brake-pad-case-study.md)
+
+```sh
+npm run agent --silent -- fixtures/brake-pad-case.json > brake-pad-receipt.json
+```
+
 ## Run the agent
 
 Use Node.js 22 or newer. The default run uses the bundled evidence and runs locally.

@@ -1,6 +1,7 @@
 import { digest, isObject } from "./agent-harness/json.mjs";
 import { buildEditorialBrief } from "./content-work.mjs";
 import { token } from "./feed.mjs";
+import { observedOpportunities } from "./opportunities.mjs";
 import { savedFeature } from "./search-features.mjs";
 import { compareSnapshots, fromSavedSerpApi, normalizeSnapshot, readContext, SavedSerpApiContextMismatch } from "./serp.mjs";
 import { fromSerpVetHistory } from "./serpvet-history.mjs";
@@ -48,7 +49,7 @@ function countSignals(comparisons) {
   return [...signals.values()].map(signal => ({ ...signal, count: signal.capture_ids.length }));
 }
 
-function queueItem(group, brief) {
+function queueItem(group, editorial) {
   const { context, distinct, duplicates } = group;
   const captures = [...distinct.values()].sort((a, b) => a.observed_at.localeCompare(b.observed_at) || a.id.localeCompare(b.id));
   const times = [...new Set(captures.map(capture => capture.observed_at))];
@@ -69,7 +70,18 @@ function queueItem(group, brief) {
     decision = recurring ? "review" : "watch";
     reason = recurring ? "sustained_change" : signals.length ? "isolated_change" : "no_observed_change";
   }
-  const proposal = decision === "review" && brief ? buildEditorialBrief(brief) : null;
+  const brief = editorial?.brief;
+  const opportunities = editorial?.opportunities === undefined
+    ? null : observedOpportunities(editorial.opportunities, window);
+  const eligible = opportunities && new Set(opportunities.filter(row => row.disposition === "eligible")
+    .map(row => row.section));
+  if (eligible && (!Array.isArray(brief.sections) ||
+      [...eligible].some(heading => !brief.sections.some(section => section.heading === heading)))) {
+    throw new TypeError("Each eligible opportunity needs a matching brief section");
+  }
+  const scoped = eligible ? { ...brief, sections: brief.sections.filter(section => eligible.has(section.heading)) } : brief;
+  const proposal = decision === "review" && scoped && (!eligible || scoped.sections.length)
+    ? buildEditorialBrief(scoped) : null;
   const approval = {
     status: proposal?.status === "ready_for_review" ? "pending_human_review"
       : decision === "review" ? "held_for_evidence" : "not_requested",
@@ -85,6 +97,7 @@ function queueItem(group, brief) {
     capture_ids: window.map(capture => capture.id),
     captures: captures.map(({ context: _context, ...capture }) => capture),
     comparisons, signals, proposal,
+    ...(opportunities && { opportunities }),
   };
 }
 
@@ -135,7 +148,7 @@ export function reviewCaptureHistory(history) {
     if (proposals.has(key) || !byContext.has(key) || !isObject(entry.brief)) {
       throw new TypeError("Use at most one editorial brief per saved context");
     }
-    proposals.set(key, entry.brief);
+    proposals.set(key, entry);
   }
   const items = [...byContext].map(([key, group]) => queueItem(group, proposals.get(key)));
   const priorities = { review: 0, watch: 1, needs_another_capture: 2 };

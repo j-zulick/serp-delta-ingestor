@@ -1,0 +1,397 @@
+{
+  "history": {
+    "captures": [
+      {
+        "id": "pads-1",
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "front brake pads",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "observed_at": "2000-02-01T12:00:00Z",
+        "coverage": "complete",
+        "results": [
+          {
+            "rank": 1,
+            "url": "https://garage.example/guides/front-brake-pads",
+            "title": "Front brake pads demo"
+          },
+          {
+            "rank": 2,
+            "url": "https://garage.example/catalog/brakes",
+            "title": "Brake catalogue demo"
+          }
+        ],
+        "feature": {
+          "state": "absent"
+        }
+      },
+      {
+        "id": "pads-2",
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "front brake pads",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "observed_at": "2000-02-02T12:00:00Z",
+        "coverage": "complete",
+        "results": [
+          {
+            "rank": 1,
+            "url": "https://garage.example/guides/front-brake-pads",
+            "title": "Front brake pads demo"
+          },
+          {
+            "rank": 2,
+            "url": "https://garage.example/catalog/brakes",
+            "title": "Brake catalogue demo"
+          }
+        ],
+        "feature": {
+          "state": "observed",
+          "links": [
+            "https://garage.example/guides/front-brake-pads"
+          ],
+          "questions": [
+            "How much does it cost to replace front brake pads?",
+            "Can I drive my car with bad brake pads?",
+            "Can I just replace brake pads and not rotors?"
+          ],
+          "related": [
+            "front brake pads model selector",
+            "bicycle brake pads"
+          ]
+        }
+      },
+      {
+        "id": "pads-3",
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "front brake pads",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "observed_at": "2000-02-03T12:00:00Z",
+        "coverage": "complete",
+        "results": [
+          {
+            "rank": 1,
+            "url": "https://garage.example/guides/front-brake-pads",
+            "title": "Front brake pads demo"
+          },
+          {
+            "rank": 2,
+            "url": "https://garage.example/catalog/brakes",
+            "title": "Brake catalogue demo"
+          }
+        ],
+        "feature": {
+          "state": "observed",
+          "links": [
+            "https://garage.example/guides/front-brake-pads"
+          ],
+          "questions": [
+            "How much does it cost to replace front brake pads?",
+            "Can I drive my car with bad brake pads?",
+            "Can I just replace brake pads and not rotors?"
+          ],
+          "related": [
+            "front brake pads model selector",
+            "bicycle brake pads"
+          ]
+        }
+      },
+      {
+        "id": "cost-1",
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "How much does it cost to replace front brake pads?",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "observed_at": "2000-02-01T12:00:00Z",
+        "coverage": "complete",
+        "results": [
+          {
+            "rank": 1,
+            "url": "https://garage.example/guides/front-brake-pads",
+            "title": "Front brake pads demo"
+          },
+          {
+            "rank": 2,
+            "url": "https://garage.example/catalog/brakes",
+            "title": "Brake catalogue demo"
+          }
+        ],
+        "feature": {
+          "state": "absent"
+        }
+      },
+      {
+        "id": "cost-2",
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "How much does it cost to replace front brake pads?",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "observed_at": "2000-02-02T12:00:00Z",
+        "coverage": "complete",
+        "results": [
+          {
+            "rank": 1,
+            "url": "https://garage.example/guides/front-brake-pads",
+            "title": "Front brake pads demo"
+          },
+          {
+            "rank": 2,
+            "url": "https://garage.example/catalog/brakes",
+            "title": "Brake catalogue demo"
+          }
+        ],
+        "feature": {
+          "state": "absent"
+        }
+      },
+      {
+        "id": "cost-3",
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "How much does it cost to replace front brake pads?",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "observed_at": "2000-02-03T12:00:00Z",
+        "coverage": "complete",
+        "results": [
+          {
+            "rank": 1,
+            "url": "https://garage.example/guides/front-brake-pads",
+            "title": "Front brake pads demo"
+          },
+          {
+            "rank": 2,
+            "url": "https://garage.example/catalog/brakes",
+            "title": "Brake catalogue demo"
+          }
+        ],
+        "feature": {
+          "state": "absent"
+        }
+      },
+      {
+        "id": "question-1",
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "Can I drive my car with bad brake pads?",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "observed_at": "2000-02-01T12:00:00Z",
+        "coverage": "complete",
+        "results": [
+          {
+            "rank": 1,
+            "url": "https://garage.example/guides/front-brake-pads",
+            "title": "Front brake pads demo"
+          },
+          {
+            "rank": 2,
+            "url": "https://garage.example/catalog/brakes",
+            "title": "Brake catalogue demo"
+          }
+        ],
+        "feature": {
+          "state": "absent"
+        }
+      },
+      {
+        "id": "question-2",
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "Can I drive my car with bad brake pads?",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "observed_at": "2000-02-02T12:00:00Z",
+        "coverage": "complete",
+        "results": [
+          {
+            "rank": 1,
+            "url": "https://garage.example/guides/front-brake-pads",
+            "title": "Front brake pads demo"
+          },
+          {
+            "rank": 2,
+            "url": "https://garage.example/catalog/brakes",
+            "title": "Brake catalogue demo"
+          }
+        ],
+        "feature": {
+          "state": "absent"
+        }
+      },
+      {
+        "id": "question-3",
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "Can I drive my car with bad brake pads?",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "observed_at": "2000-02-03T12:00:00Z",
+        "coverage": "complete",
+        "results": [
+          {
+            "rank": 1,
+            "url": "https://garage.example/guides/front-brake-pads",
+            "title": "Front brake pads demo"
+          },
+          {
+            "rank": 2,
+            "url": "https://garage.example/catalog/brakes",
+            "title": "Brake catalogue demo"
+          }
+        ],
+        "feature": {
+          "state": "unknown"
+        }
+      }
+    ],
+    "briefs": [
+      {
+        "context": {
+          "provider": "saved",
+          "engine": "google",
+          "query": "front brake pads",
+          "market": "us",
+          "location": "Example City",
+          "language": "en",
+          "device": "desktop",
+          "depth": 3,
+          "session": "signed_out"
+        },
+        "brief": {
+          "title": "Front brake pads demo guide",
+          "revision": "demo-r1",
+          "page": {
+            "type": "Article",
+            "title": "Front brake pads demo guide",
+            "url": "https://garage.example/guides/front-brake-pads",
+            "description": "Synthetic source review example.",
+            "published_at": "2000-02-01T12:00:00Z",
+            "author": {
+              "type": "Organization",
+              "name": "Example Garage"
+            }
+          },
+          "sections": [
+            {
+              "heading": "Pads and rotors",
+              "before_text": "Open the demo record for front brake work.",
+              "request": {
+                "scope": "demo-front-brakes",
+                "topic": "service-scope",
+                "question": "front brake pads rotors separate line items",
+                "feeds": [
+                  {
+                    "schema": "evidence-feed/1",
+                    "source_id": "synthetic-service-record",
+                    "records": [
+                      {
+                        "id": "front-service",
+                        "scope": "demo-front-brakes",
+                        "kind": "reference",
+                        "title": "Synthetic service record",
+                        "text": "The synthetic service record lists front brake pads and rotors as separate line items.",
+                        "url": "https://docs.example/front-service",
+                        "observed_at": "2000-02-01T12:00:00Z",
+                        "topics": [
+                          "service-scope"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "opportunities": [
+          {
+            "kind": "people_also_ask",
+            "text": "Can I just replace brake pads and not rotors?",
+            "fit": "relevant",
+            "section": "Pads and rotors",
+            "rationale": "The question fits the page scope, and the synthetic service record supports a lines-of-work clarification."
+          },
+          {
+            "kind": "people_also_ask",
+            "text": "How much does it cost to replace front brake pads?",
+            "fit": "requires_source",
+            "rationale": "The fixture has no pricing evidence."
+          },
+          {
+            "kind": "people_also_ask",
+            "text": "Can I drive my car with bad brake pads?",
+            "fit": "requires_source",
+            "rationale": "The fixture has no authoritative safety guidance."
+          },
+          {
+            "kind": "related_search",
+            "text": "bicycle brake pads",
+            "fit": "out_of_scope",
+            "rationale": "The page is about car brake pads."
+          }
+        ]
+      }
+    ]
+  }
+}

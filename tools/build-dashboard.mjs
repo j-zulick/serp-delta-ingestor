@@ -12,7 +12,9 @@ coverage.search.after.coverage = "partial";
 const context = structuredClone(input);
 context.search.after.context.device = "mobile";
 context.search.after.payload.search_parameters.device = "mobile";
+const { history: brakePads } = JSON.parse(await read("fixtures/brake-pad-case.json"));
 const reports = JSON.stringify({
+  brake_pads: reviewCaptureHistory(brakePads),
   history: reviewCaptureHistory(JSON.parse(await read("fixtures/history.json"))),
   ready: searchEditorialReview(input),
   coverage: searchEditorialReview(coverage),
