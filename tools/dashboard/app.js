@@ -227,6 +227,12 @@ function reviewDecisionPanel(rule, item, previous) {
   rationale.required = true;
   rationale.maxLength = 500;
   const decision = node("select");
+  decision.required = true;
+  const placeholder = node("option", "Choose a decision");
+  placeholder.value = "";
+  placeholder.disabled = true;
+  placeholder.selected = true;
+  decision.append(placeholder);
   for (const [value, title] of [["approve", "Approve"], ["revise", "Request revision"], ["dismiss", "Dismiss"]]) {
     const option = node("option", title);
     option.value = value;
@@ -280,6 +286,8 @@ function reviewDecisionPanel(rule, item, previous) {
   form.addEventListener("submit", async event => {
     event.preventDefault();
     submit.disabled = true;
+    delete outcome.dataset.editorialDecision;
+    outcome.replaceChildren();
     const request = ++operation;
     try {
       const receipt = await editorialHandoff.record(item, {

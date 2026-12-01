@@ -154,6 +154,8 @@ const test = `<script type="module">
       observer.observe(report, { childList: true, subtree: true, attributes: true });
     });
   }
+  require(form.querySelector("select").value === "", "approval requires an explicit decision");
+  form.querySelector("select").value = "approve";
   const approved = decisionVisible("approve");
   form.requestSubmit();
   await approved;
