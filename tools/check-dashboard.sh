@@ -138,6 +138,54 @@ const test = `<script type="module">
   require(!report.querySelector("tbody tr"), "held receipt hides ranking deltas");
   await upload(${quoted(readFileSync(history, "utf8"))}, ${quoted(basename(history))});
   verifyBrakePads();
+  choose(document.querySelector("#queue-item"), "0");
+  const form = document.querySelector(".editorial-handoff form");
+  form.querySelector("input").value = "Demo editor";
+  form.querySelector("textarea").value = "The edit matches the synthetic evidence.";
+  function decisionVisible(expected) {
+    return new Promise(resolve => {
+      const selector = '[data-editorial-decision="' + expected + '"]';
+      if (report.querySelector(selector)) return resolve();
+      const observer = new MutationObserver(() => {
+        if (!report.querySelector(selector)) return;
+        observer.disconnect();
+        resolve();
+      });
+      observer.observe(report, { childList: true, subtree: true, attributes: true });
+    });
+  }
+  const approved = decisionVisible("approve");
+  form.requestSubmit();
+  await approved;
+  require(report.textContent.includes("Updated page preview"), "approval creates a local preview");
+  async function exported(label, filename) {
+    const create = URL.createObjectURL;
+    const click = HTMLAnchorElement.prototype.click;
+    let blob;
+    try {
+      URL.createObjectURL = value => { blob = value; return "blob:fixture"; };
+      HTMLAnchorElement.prototype.click = function () { require(this.download === filename, "handoff filename"); };
+      [...report.querySelectorAll("button")].find(button => button.textContent === label).click();
+    } finally {
+      URL.createObjectURL = create;
+      HTMLAnchorElement.prototype.click = click;
+    }
+    return blob.text();
+  }
+  const exportedPage = await exported("Download updated page", "serp-delta-updated-page.html");
+  require(exportedPage.includes("separate line items"), "updated HTML retains the approved copy");
+  const handoff = await exported("Download editorial handoff", "serp-delta-review.json");
+  const saved = JSON.parse(handoff);
+  require(saved.decision_receipt.decision === "approve" && saved.applied_page.sections[0].text.includes("separate line items") &&
+    saved.item.proposal.sections[0].citations[0].quote === saved.applied_page.sections[0].text, "export binds exact evidence and edit");
+  await upload(handoff, "approved-handoff.json");
+  await decisionVisible("approve");
+  require(report.textContent.includes("Updated page preview"), "reopened decision replays the approved page");
+  saved.item.proposal.revision = "stale-r2";
+  await upload(JSON.stringify(saved), "stale-handoff.json");
+  await decisionVisible("held");
+  require(report.textContent.includes("Record a new decision") &&
+    !report.textContent.includes("Updated page preview"), "stale revision blocks the preview");
   document.body.dataset.smoke = "passed";
 </script>`;
 writeFileSync(output, html.replace("</body>", () => test + "</body>"));

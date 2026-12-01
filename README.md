@@ -10,6 +10,12 @@ An Ahrefs comparison for **brakes** shows a page gaining an AI Overview citation
 npm run agent --silent -- fixtures/brake-pad-case.json > brake-pad-receipt.json
 ```
 
+## Review an exact page edit
+
+Open the brake-pad case and select the review item. Compare the existing text, proposed text, and supporting quote. Record a reviewer label and rationale, then **Approve**, **Request revision**, or **Dismiss**. Approval renders the local page preview. Download the editorial handoff JSON and updated page HTML. Load the handoff JSON to replay its decision and verify the same revision and copy. The reviewer label is supplied locally.
+
+A future evaluation can compare SerpVet-assisted research with traditional search for the same cases. Query fan-out and topical entity checks can then be evaluated against that baseline. [Case study](docs/brake-pad-case-study.md)
+
 ## Run the agent
 
 Use Node.js 22 or newer. The default run uses the bundled evidence and runs locally.

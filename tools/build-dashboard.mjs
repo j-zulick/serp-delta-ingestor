@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { searchEditorialReview } from "../src/content-work.mjs";
 import { reviewCaptureHistory } from "../src/capture-history.mjs";
+import { createEditorialHandoff } from "../src/editorial-handoff.mjs";
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const input = {
@@ -26,6 +27,6 @@ const [template, style, script] = await Promise.all(
 const html = template
   .replace("<!-- DASHBOARD_STYLE -->", () => `<style>\n${style}</style>`)
   .replace("<!-- DASHBOARD_REPORTS -->", () => `<script type="application/json" id="examples">${reports}</script>`)
-  .replace("<!-- DASHBOARD_SCRIPT -->", () => `<script>\n${script}</script>`);
+  .replace("<!-- DASHBOARD_SCRIPT -->", () => `<script>\nconst editorialHandoff = (${createEditorialHandoff.toString()})();\n${script}</script>`);
 await mkdir(new URL("../dashboard/", import.meta.url), { recursive: true });
 await writeFile(new URL("../dashboard/index.html", import.meta.url), html);

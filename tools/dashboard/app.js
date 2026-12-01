@@ -193,14 +193,110 @@ function observationsPanel(item) {
   return e;
 }
 
-function downloadPacket(rule, item) {
-  const packet = { schema: "serp-delta-editorial-packet/1", rule, item };
-  const url = URL.createObjectURL(new Blob([JSON.stringify(packet, null, 2) + "\n"], { type: "application/json" }));
+function download(filename, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const anchor = node("a");
   anchor.href = url;
-  anchor.download = "serp-delta-review.json";
+  anchor.download = filename;
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadPacket(rule, item, handoff = {}) {
+  const packet = { schema: "serp-delta-editorial-packet/1", rule, item, ...handoff };
+  download("serp-delta-review.json", JSON.stringify(packet, null, 2) + "\n", "application/json");
+}
+
+function pagePreview(page) {
+  const article = node("article");
+  article.append(node("h3", page.title));
+  for (const part of page.sections) {
+    article.append(node("h4", part.heading), node("p", part.text, "copy"));
+  }
+  return article;
+}
+
+function reviewDecisionPanel(rule, item, previous) {
+  const section = panel("Editorial handoff");
+  section.classList.add("editorial-handoff");
+  const form = node("form");
+  const reviewer = node("input");
+  reviewer.required = true;
+  reviewer.maxLength = 80;
+  const rationale = node("textarea");
+  rationale.required = true;
+  rationale.maxLength = 500;
+  const decision = node("select");
+  for (const [value, title] of [["approve", "Approve"], ["revise", "Request revision"], ["dismiss", "Dismiss"]]) {
+    const option = node("option", title);
+    option.value = value;
+    decision.append(option);
+  }
+  for (const [caption, field] of [["Reviewer label", reviewer], ["Decision", decision], ["Rationale", rationale]]) {
+    const label = node("label", caption);
+    label.append(field);
+    form.append(label);
+  }
+  const submit = node("button", "Record decision");
+  submit.type = "submit";
+  form.append(submit);
+  const outcome = node("div");
+  outcome.setAttribute("aria-live", "polite");
+  section.append(form, outcome);
+  let operation = 0;
+
+  function show(receipt, page) {
+    const labels = { approve: "Approved", revise: "Revision requested", dismiss: "Dismissed" };
+    outcome.replaceChildren(node("p", labels[receipt.decision] + " · " + receipt.reviewer + " · " + receipt.recorded_at, "state"),
+      node("p", receipt.rationale),
+      node("p", "Base revision " + receipt.base_revision + " · Draft SHA-256 " + receipt.draft_sha256, "muted"));
+    const packet = node("button", "Download editorial handoff");
+    packet.addEventListener("click", () => downloadPacket(rule, item, { decision_receipt: receipt, applied_page: page }));
+    outcome.append(packet);
+    if (page) {
+      outcome.append(panel("Updated page preview"));
+      outcome.lastElementChild.append(pagePreview(page));
+      const exportPage = node("button", "Download updated page");
+      exportPage.addEventListener("click", () => download("serp-delta-updated-page.html",
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Editorial preview</title><body>" +
+        pagePreview(page).outerHTML + "</body></html>\n", "text/html"));
+      outcome.append(exportPage);
+    }
+    outcome.dataset.editorialDecision = receipt.decision;
+  }
+
+  async function loadReceipt(receipt) {
+    const request = ++operation;
+    try {
+      const page = await editorialHandoff.replay(item, receipt);
+      if (request === operation) show(receipt, page);
+    } catch (error) {
+      if (request !== operation) return;
+      outcome.replaceChildren(node("p", error.message, "held"));
+      outcome.dataset.editorialDecision = "held";
+    }
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    submit.disabled = true;
+    const request = ++operation;
+    try {
+      const receipt = await editorialHandoff.record(item, {
+        reviewer: reviewer.value, decision: decision.value, rationale: rationale.value,
+      });
+      if (request === operation) await loadReceipt(receipt);
+    } catch (error) {
+      if (request === operation) {
+        outcome.replaceChildren(node("p", error.message, "held"));
+        outcome.dataset.editorialDecision = "held";
+      }
+    } finally {
+      submit.disabled = false;
+    }
+  });
+  if (previous) void loadReceipt(previous);
+  return section;
 }
 
 function renderQueue(queue) {
@@ -249,6 +345,9 @@ function renderQueue(queue) {
     detail.replaceChildren(decision, observationsPanel(item), capturePanel(item));
     if (item.opportunities?.length) detail.append(opportunitiesPanel(item.opportunities));
     if (item.proposal) detail.append(proposalPanel(item.proposal));
+    if (item.approval.status === "pending_human_review" && item.proposal?.schema?.url) {
+      detail.append(reviewDecisionPanel(queue.rule, item, queue.decision_receipt));
+    }
   }
   select.addEventListener("change", inspect);
   inspect();
@@ -266,7 +365,7 @@ function reportFrom(value) {
 function render(value, label) {
   const report = reportFrom(value);
   if (report?.schema === "serp-delta-review-queue/1" || report?.schema === "serp-delta-editorial-packet/1") {
-    renderQueue(report.schema === "serp-delta-editorial-packet/1" ? { rule: report.rule, items: [report.item] } : report);
+    renderQueue(report.schema === "serp-delta-editorial-packet/1" ? { rule: report.rule, items: [report.item], decision_receipt: report.decision_receipt } : report);
     source.textContent = label;
     return;
   }
