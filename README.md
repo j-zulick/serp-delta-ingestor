@@ -4,7 +4,7 @@ Turn saved search captures into an evidence-backed editorial queue, or compare t
 
 ## Brake-pad case study
 
-An Ahrefs comparison for **brakes** shows a page gaining an AI Overview citation while remaining visible organically. Replay a synthetic version to see how repeated observations become a cited editorial proposal, with excluded and held questions visible alongside it. [Observed example and Ahrefs MCP handoff](docs/brake-pad-case-study.md)
+In an author-reported Ahrefs observation from a private screenshot for **brakes**, AutoZone’s brake-pad page appeared organically on November 20, 2026, and appeared in both organic results and AI Overview sources on November 26. Run the keyless synthetic replay to see a cited editorial proposal alongside excluded and held questions. [Case study and Ahrefs MCP handoff](docs/brake-pad-case-study.md)
 
 ```sh
 npm run agent --silent -- fixtures/brake-pad-case.json > brake-pad-receipt.json
