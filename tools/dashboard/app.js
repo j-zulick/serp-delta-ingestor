@@ -9,6 +9,7 @@ const reasons = {
 };
 const labels = { moved: "Moved", entered: "Entered", left: "Left" };
 const decisions = { review: "Review", watch: "Watch", needs_another_capture: "Needs another capture" };
+const facetNames = { decision: "Decision", device: "Device", provider: "Provider / engine", coverage: "AI Overview coverage", reason: "Reason" };
 const historyReasons = {
   sustained_change: "The same change appeared in both follow-ups.",
   isolated_change: "Changes appeared, but none repeated across both follow-ups.",
@@ -20,6 +21,9 @@ const historyReasons = {
   conflicting_capture_time: "Different captures share a timestamp in this decision window.",
 };
 const featureStates = { observed: "Observed", absent: "Verified absent", unknown: "Unknown" };
+const facetCaptions = { ...decisions, ...featureStates, mixed: "Mixed observed and absent" };
+const fixtureOptions = Object.fromEntries(Object.entries(samples).filter(([, sample]) =>
+  sample.schema === "serp-delta-review-queue/1"));
 
 function node(tag, text, className) {
   const e = document.createElement(tag);
@@ -307,7 +311,7 @@ function reviewDecisionPanel(rule, item, previous) {
   return section;
 }
 
-function renderQueue(queue) {
+function renderQueue(queue, fixture, restored) {
   if (!queue.rule?.description || !queue.items?.length || queue.items.some(item =>
     !decisions[item.decision] || !Array.isArray(item.captures) || !Array.isArray(item.capture_ids) ||
     !Array.isArray(item.signals) || !Array.isArray(item.comparisons) || !item.context || !item.approval || !item.counts)) {
@@ -320,17 +324,62 @@ function renderQueue(queue) {
   const field = node("label", "Inspect queue item", "queue-picker");
   const select = node("select");
   select.id = "queue-item";
-  for (const [index, item] of queue.items.entries()) {
-    const caption = item.context.query + " · " + item.context.device + " · " + decisions[item.decision];
-    const option = node("option", caption);
-    option.value = String(index);
-    select.append(option);
-  }
   field.append(select);
-  navigation.append(field);
+  const rows = queueFilters.index(queue.items);
+  const sourceIndex = new Map(queue.items.map((item, index) => [item, index]));
+  const selected = restored?.selected ?? {};
+  let preferredId = restored?.preferredId;
+  let displayedItem;
+  const searchLabel = node("label", "Search saved contexts", "queue-picker");
+  const search = node("input");
+  search.id = "queue-search";
+  search.type = "search";
+  search.maxLength = 200;
+  searchLabel.append(search);
+  const facets = node("div", undefined, "queue-facets");
+  const reset = node("button", "Clear filters");
+  reset.type = "button";
+  const status = node("p", undefined, "queue-results");
+  status.setAttribute("role", "status");
+  const share = fixture && node("a", "Link to fixture filters");
+  const facetFields = new Map();
+  for (const [key, counts] of Object.entries(queueFilters.filter(rows, "", {}).facets)) {
+    const group = node("fieldset");
+    group.append(node("legend", facetNames[key]));
+    const options = new Map();
+    for (const value of [...counts.keys()].sort()) {
+      const label = node("label");
+      const toggle = node("input");
+      toggle.type = "checkbox";
+      toggle.name = key;
+      toggle.value = value;
+      const caption = node("span");
+      toggle.addEventListener("change", () => {
+        selected[key] ??= new Set();
+        if (toggle.checked) selected[key].add(value);
+        else selected[key].delete(value);
+        refresh();
+      });
+      label.append(toggle, caption);
+      group.append(label);
+      options.set(value, { toggle, caption });
+    }
+    facets.append(group);
+    facetFields.set(key, options);
+  }
+  const actions = node("div", undefined, "queue-actions");
+  actions.append(reset);
+  if (share) actions.append(share);
+  navigation.append(searchLabel, facets, actions, status, field);
   const detail = node("div", undefined, "queue-detail");
-  function inspect() {
-    const item = queue.items[Number(select.value)];
+  function inspect(item) {
+    if (item === displayedItem) return;
+    displayedItem = item;
+    if (!item) {
+      delete detail.dataset.decision;
+      detail.replaceChildren();
+      return;
+    }
     detail.dataset.decision = item.decision;
     const decision = panel(decisions[item.decision]);
     const { context, counts } = item;
@@ -357,8 +406,44 @@ function renderQueue(queue) {
       detail.append(reviewDecisionPanel(queue.rule, item, queue.decision_receipt));
     }
   }
-  select.addEventListener("change", inspect);
-  inspect();
+
+  function refresh() {
+    const { facets: counts, items } = queueFilters.filter(rows, search.value, selected);
+    for (const [key, options] of facetFields) {
+      for (const [value, { toggle, caption }] of options) {
+        toggle.checked = selected[key]?.has(value) ?? false;
+        caption.textContent = (facetCaptions[value] ?? historyReasons[value] ?? value) + " (" + counts[key].get(value) + ")";
+      }
+    }
+    select.replaceChildren(...items.map(item => {
+      const caption = [item.context.query, item.context.device, decisions[item.decision]].join(" · ");
+      const option = node("option", caption);
+      option.value = String(sourceIndex.get(item));
+      return option;
+    }));
+    select.disabled = !items.length;
+    const item = queueFilters.preferredItem(items, preferredId);
+    if (item) select.value = String(sourceIndex.get(item));
+    status.textContent = items.length ? `Showing ${items.length} of ${rows.length} queue items.` :
+      "No items match. Change or clear the filters.";
+    if (share) {
+      share.href = queueFilters.share(fixture, rows, selected, item?.id);
+      share.title = "Shares public fixture facets only. Search text stays on this device.";
+    }
+    inspect(item);
+  }
+
+  select.addEventListener("change", () => {
+    preferredId = queue.items[Number(select.value)].id;
+    refresh();
+  });
+  search.addEventListener("input", refresh);
+  reset.addEventListener("click", () => {
+    search.value = "";
+    for (const choices of Object.values(selected)) choices.clear();
+    refresh();
+  });
+  refresh();
   view.replaceChildren(navigation, detail);
   view.dataset.status = "queue_ready";
 }
@@ -370,10 +455,11 @@ function reportFrom(value) {
   return value?.schema === "portfolio-agent-run/1" ? value.result : value?.json ?? value;
 }
 
-function render(value, label) {
+function render(value, label, fixture, restored) {
   const report = reportFrom(value);
   if (report?.schema === "serp-delta-review-queue/1" || report?.schema === "serp-delta-editorial-packet/1") {
-    renderQueue(report.schema === "serp-delta-editorial-packet/1" ? { rule: report.rule, items: [report.item], decision_receipt: report.decision_receipt } : report);
+    renderQueue(report.schema === "serp-delta-editorial-packet/1" ? { rule: report.rule, items: [report.item], decision_receipt: report.decision_receipt } : report,
+      fixture, restored);
     source.textContent = label;
     return;
   }
@@ -391,14 +477,27 @@ function render(value, label) {
   source.textContent = label;
 }
 
-document.querySelector("#sample").addEventListener("change", event => {
-  render(samples[event.target.value], "Synthetic automotive example");
+const fixturePicker = document.querySelector("#sample");
+function loadFixture(fixture, restored) {
+  fixturePicker.value = fixture;
+  render(samples[fixture], "Synthetic fixture · " + fixturePicker.selectedOptions[0].textContent,
+    Object.hasOwn(fixtureOptions, fixture) ? fixture : undefined, restored);
+}
+
+function clearFixtureLink() {
+  if (location.hash) history.replaceState(null, "", location.href.split("#")[0]);
+}
+
+fixturePicker.addEventListener("change", event => {
+  clearFixtureLink();
+  loadFixture(event.target.value);
 });
 document.querySelector("#upload").addEventListener("change", async event => {
   const file = event.target.files[0];
   if (!file) return;
   try {
     if (file.size > 8 * 1024 * 1024) throw new Error("Choose a JSON report of 8 MB or less.");
+    clearFixtureLink();
     render(JSON.parse(await file.text()), "Loaded report · " + file.name);
   } catch (error) {
     view.replaceChildren();
@@ -408,4 +507,10 @@ document.querySelector("#upload").addEventListener("change", async event => {
     event.target.value = "";
   }
 });
-render(samples.brake_pads, "Synthetic brake-pad case study");
+function loadLinkedFixture() {
+  const restored = queueFilters.restore(location.hash, fixtureOptions);
+  loadFixture(restored?.fixture ?? "brake_pads", restored);
+}
+
+window.addEventListener("hashchange", loadLinkedFixture);
+loadLinkedFixture();

@@ -48,6 +48,10 @@ Organic and AI Overview comparison counts are independent. An explicitly absent 
 
 Open `dashboard/index.html` to see the demo queue. Select an item to inspect its captures, observed changes, and cited before-and-after copy. **Download review packet** exports that item's evidence and decision as JSON. Use **Load receipt or review packet** to replay a saved queue, pair receipt, or exported packet. `node bin/review.mjs input.json` returns the plain pair report or queue.
 
+Choose **Faceted review queue** to compare four synthetic contexts. Search matches words in the saved query, context, and facet fields. Within a facet, any checked value can match. Across facets, each checked group must match. Counts retain the search and all other facet selections. Selecting **Unknown** finds contexts with missing AI Overview evidence in the decision window. **Mixed observed and absent** is a separate, known state.
+
+**Link to fixture filters** shares facet choices and the selected public fixture item. Typed search text and loaded files stay on your device. Filtering leaves the receipt and approval data intact. [Fixture input](fixtures/faceted-queue.json) · [Behavioral inspiration: Nick Roth's Searchlab](https://github.com/rothnic/faceted-search)
+
 ## Import SerpVet history
 
 Pass a saved single-engine `serp` history response in `history.serpvet.payload`, with the known capture depth and market in `history.serpvet.depth` and `history.serpvet.market`. The adapter uses the saved search ID, query, engine, device, location, language, session, and timestamp. [SerpVet search guide](https://github.com/j-zulick/serpvet/blob/main/docs/SEARCH.md)
