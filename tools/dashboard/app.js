@@ -220,7 +220,7 @@ function pagePreview(page) {
   return article;
 }
 
-function reviewDecisionPanel(rule, item, previous) {
+function reviewDecisionPanel(rule, item, previous, exportOutcome = handoff => downloadPacket(rule, item, handoff)) {
   const section = panel("Editorial handoff");
   section.classList.add("editorial-handoff");
   const form = node("form");
@@ -261,7 +261,7 @@ function reviewDecisionPanel(rule, item, previous) {
       node("p", receipt.rationale),
       node("p", "Base revision " + receipt.base_revision + " · Draft SHA-256 " + receipt.draft_sha256, "muted"));
     const packet = node("button", "Download editorial handoff");
-    packet.addEventListener("click", () => downloadPacket(rule, item, { decision_receipt: receipt, applied_page: page }));
+    packet.addEventListener("click", () => exportOutcome({ decision_receipt: receipt, applied_page: page }));
     outcome.append(packet);
     if (page) {
       outcome.append(panel("Updated page preview"));
@@ -455,8 +455,101 @@ function reportFrom(value) {
   return value?.schema === "portfolio-agent-run/1" ? value.result : value?.json ?? value;
 }
 
+function renderCitationTriage(report) {
+  const outcomes = { propose_edit: "Propose edit", investigate: "Investigate", hold: "Hold" };
+  const next = {
+    source_backed_gap: "Review the proposed copy against the original passage.",
+    citation_unverified: "Check a saved response for a direct citation before editing.",
+    citation_evidence_missing: "Save a comparable response with citation evidence.",
+    coverage_missing: "Import a matching saved Content Helper topic receipt.",
+    coverage_context_mismatch: "Recheck the keyword, country and target URL.",
+    coverage_stale: "Refresh coverage for this keyword and target.",
+    coverage_unknown: "Recheck the page or report. An unavailable score remains unknown.",
+    coverage_gap_not_shown: "Review other topics for a specific coverage gap.",
+    source_passage_missing: "Find a dated passage that supports a change to the current copy.",
+    target_revision_mismatch: "Supply the brief for this exact page and revision.",
+  };
+  if (!Array.isArray(report.cases) || !report.cases.length || report.cases.length > 12 ||
+      report.cases.some(row => !Object.hasOwn(outcomes, row?.decision) || !Array.isArray(row.citation_evidence))) {
+    throw new Error("Choose a valid AI Citation Triage receipt.");
+  }
+  const overview = panel("AI Citation Triage");
+  overview.append(node("p", report.rule?.description));
+  const save = node("button", "Download triage receipt");
+  save.addEventListener("click", () => download("serp-delta-citation-triage.json",
+    JSON.stringify(report, null, 2) + "\n", "application/json"));
+  overview.append(save);
+  const cards = report.cases.map(row => {
+    const card = panel(outcomes[row.decision] + " · " + row.topic);
+    card.dataset.triageDecision = row.decision;
+    const target = node("p");
+    target.append(row.keyword + " · " + row.country + " · " + row.surface + " · ", link(row.target_url));
+    card.append(target, node("p", next[row.reason] ?? "Inspect the saved evidence."));
+    if (row.coverage) {
+      const coverage = row.coverage;
+      card.append(node("p", "Content Helper coverage · " + coverage.origin + " · Target " +
+        (coverage.target_score ?? "Unknown") + " · Competitor average " +
+        (coverage.competitor_avg_score ?? "Unknown") + " · SERP date " + coverage.serp_date +
+        " · Receipt " + coverage.id, "muted"));
+      if (coverage.competitor_pages?.length) {
+        const pages = node("details");
+        const list = node("ul");
+        for (const page of coverage.competitor_pages) {
+          const entry = node("li");
+          entry.append("Rank " + page.position + " · " + (page.score ?? "Unknown") + " · ", link(page.url));
+          list.append(entry);
+        }
+        pages.append(node("summary", "Competing page scores"), list);
+        card.append(pages);
+      }
+    }
+    for (const signal of row.citation_evidence) {
+      const label = signal.kind === "saved_response" ? "Saved response" :
+        signal.kind === "provider_pair" ? "Provider-reported pair" : "Aggregate count";
+      const evidence = node("p", label + " · " + signal.provider + " · " + signal.surface + " · " +
+        signal.id + " · " + signal.observed_at);
+      if (signal.kind === "provider_pair") evidence.append(" · ", link(signal.url));
+      if (signal.kind === "aggregate") evidence.append(" · ", String(signal.count));
+      card.append(evidence);
+      if (signal.kind === "saved_response") {
+        const capture = node("p", (featureStates[signal.state] ?? "Unknown") + " · Capture: ");
+        capture.append(link(signal.capture_ref));
+        card.append(capture, citationList(signal.links, "No citation links recorded."));
+      }
+    }
+    if (row.decision === "propose_edit" && row.item?.proposal) {
+      const citation = row.citation_evidence.find(signal => signal.id === row.item.citation_evidence?.citation?.id);
+      if (citation?.kind !== "saved_response" || citation.state !== "observed" ||
+          !citation.links?.includes(row.target_url) || citation.country !== row.country ||
+          citation.keyword !== row.keyword || citation.surface !== row.surface ||
+          row.coverage?.keyword !== row.keyword || row.coverage.country !== row.country ||
+          row.coverage.target_url !== row.target_url || row.coverage.topic !== row.topic ||
+          row.item.proposal.schema?.url !== row.target_url) {
+        throw new Error("The displayed evidence and proposed edit disagree. Regenerate the receipt.");
+      }
+      const approvalItem = {
+        ...row.item,
+        citation_evidence: { case_id: row.id, evaluated_at: report.reviewed_at, coverage: row.coverage, citation },
+      };
+      card.append(proposalPanel(row.item.proposal), reviewDecisionPanel(report.rule, approvalItem,
+        report.approval_case_id === row.id ? report.decision_receipt : null, handoff => {
+          const approved = { ...report, approval_case_id: row.id, ...handoff };
+          download("serp-delta-citation-triage.json", JSON.stringify(approved, null, 2) + "\n", "application/json");
+        }));
+    }
+    return card;
+  });
+  view.replaceChildren(overview, ...cards);
+  view.dataset.status = "triage_ready";
+}
+
 function render(value, label, fixture, restored) {
   const report = reportFrom(value);
+  if (report?.schema === "serp-delta-citation-triage/1") {
+    renderCitationTriage(report);
+    source.textContent = label;
+    return;
+  }
   if (report?.schema === "serp-delta-review-queue/1" || report?.schema === "serp-delta-editorial-packet/1") {
     renderQueue(report.schema === "serp-delta-editorial-packet/1" ? { rule: report.rule, items: [report.item], decision_receipt: report.decision_receipt } : report,
       fixture, restored);

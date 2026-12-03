@@ -1,3 +1,9 @@
+# 1.2.0
+
+- Compare saved Ahrefs AI Content Helper topic scores with the evidence an editor would need to revise an exact page.
+- Show a proposed edit, an investigation lead, and a coverage hold in the keyless bike-storage demo. Use the same triage input through CLI and MCP.
+- Export and replay a local editorial decision tied to the current and proposed copy, saved citation, coverage record, and supporting passage.
+
 # 1.1.0
 
 - Search saved editorial contexts and combine decision, device, provider/engine, AI Overview coverage, and reason filters.

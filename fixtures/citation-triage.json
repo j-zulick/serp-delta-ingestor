@@ -1,0 +1,203 @@
+{
+  "citation_triage": {
+    "reviewed_at": "2026-12-03T07:00:00Z",
+    "cases": [
+      {
+        "id": "freestanding-rack",
+        "keyword": "bike rack for a rental apartment",
+        "country": "us",
+        "surface": "google-ai-overview",
+        "topic": "Rental-friendly mounting",
+        "target_url": "https://cycle-storage.example/freestanding-rack",
+        "target_revision": "fixture-r1",
+        "content_helper": {
+          "id": "coverage-freestanding",
+          "synthetic": true,
+          "keyword": "bike rack for a rental apartment",
+          "country": "us",
+          "observed_at": "2026-12-02T10:00:00Z",
+          "response": {
+            "topics": [
+              {
+                "topic": "Rental-friendly mounting",
+                "serp_date": "2026-12-01",
+                "avg_score": 75,
+                "pages": [
+                  { "url": "https://rack-guide.example/renters", "position": 1, "score": 70 },
+                  { "url": "https://bike-and-home.example/storage", "position": 2, "score": 80 },
+                  { "url": "https://apartment-racks.example/comparison", "position": 3, "score": null }
+                ],
+                "target": {
+                  "url": "https://cycle-storage.example/freestanding-rack",
+                  "score": 20
+                }
+              }
+            ]
+          }
+        },
+        "citation_evidence": [
+          {
+            "id": "capture-rental-bikes",
+            "kind": "saved_response",
+            "provider": "synthetic-capture",
+            "surface": "google-ai-overview",
+            "keyword": "bike rack for a rental apartment",
+            "country": "us",
+            "observed_at": "2026-12-02T10:00:00Z",
+            "capture_ref": "https://captures.example/rental-bikes-us",
+            "feature": {
+              "state": "observed",
+              "links": [
+                "https://cycle-storage.example/freestanding-rack"
+              ]
+            }
+          }
+        ],
+        "brief": {
+          "title": "Freestanding bike rack for renters",
+          "revision": "fixture-r1",
+          "page": {
+            "type": "Article",
+            "title": "Freestanding bike rack for renters",
+            "url": "https://cycle-storage.example/freestanding-rack",
+            "description": "How the fictional freestanding rack installs.",
+            "published_at": "2026-12-01T10:00:00Z",
+            "author": {
+              "type": "Organization",
+              "name": "Fixture Cycle Storage"
+            }
+          },
+          "sections": [
+            {
+              "heading": "Installation",
+              "before_text": "The rack works in small apartments.",
+              "request": {
+                "scope": "freestanding-rack-us",
+                "topic": "rental-mounting",
+                "question": "Does the freestanding rack need wall screws for installation?",
+                "feeds": [
+                  {
+                    "schema": "evidence-feed/1",
+                    "source_id": "original-synthetic-manual",
+                    "records": [
+                      {
+                        "id": "installation",
+                        "scope": "freestanding-rack-us",
+                        "kind": "manual",
+                        "title": "Original fixture manual",
+                        "text": "The freestanding rack sits on the floor and needs no wall screws for installation.",
+                        "url": "https://manuals.example/freestanding-rack#installation",
+                        "observed_at": "2026-12-02T10:00:00Z",
+                        "topics": [
+                          "rental-mounting"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "apartment-guide",
+        "keyword": "bike rack for a rental apartment",
+        "country": "us",
+        "surface": "google-ai-overview",
+        "topic": "Rental-friendly mounting",
+        "target_url": "https://cycle-storage.example/small-apartment-storage",
+        "content_helper": {
+          "id": "coverage-apartment-guide",
+          "synthetic": true,
+          "keyword": "bike rack for a rental apartment",
+          "country": "us",
+          "observed_at": "2026-12-02T10:00:00Z",
+          "response": {
+            "topics": [
+              {
+                "topic": "Rental-friendly mounting",
+                "serp_date": "2026-12-01",
+                "avg_score": 96,
+                "pages": [
+                  { "url": "https://rack-guide.example/renters", "position": 1, "score": 96 }
+                ],
+                "target": {
+                  "url": "https://cycle-storage.example/small-apartment-storage",
+                  "score": 35
+                }
+              }
+            ]
+          }
+        },
+        "citation_evidence": [
+          {
+            "id": "aggregate-lead",
+            "kind": "aggregate",
+            "provider": "synthetic-report",
+            "surface": "bing-copilot",
+            "country": "us",
+            "observed_at": "2026-12-02T10:00:00Z",
+            "count": 12
+          },
+          {
+            "id": "reported-lead",
+            "kind": "provider_pair",
+            "provider": "synthetic-report",
+            "surface": "bing-copilot",
+            "keyword": "bike rack for a rental apartment",
+            "country": "us",
+            "observed_at": "2026-12-02T10:00:00Z",
+            "url": "https://cycle-storage.example/small-apartment-storage"
+          }
+        ]
+      },
+      {
+        "id": "wall-rack",
+        "keyword": "bike rack for a rental apartment",
+        "country": "us",
+        "surface": "google-ai-overview",
+        "topic": "Rental-friendly mounting",
+        "target_url": "https://cycle-storage.example/wall-rack",
+        "content_helper": {
+          "id": "coverage-wall-rack",
+          "synthetic": true,
+          "keyword": "bike rack for a rental apartment",
+          "country": "us",
+          "observed_at": "2026-12-02T10:00:00Z",
+          "response": {
+            "topics": [
+              {
+                "topic": "Rental-friendly mounting",
+                "serp_date": "2026-12-01",
+                "avg_score": 82,
+                "pages": [
+                  { "url": "https://bike-and-home.example/storage", "position": 2, "score": 82 }
+                ],
+                "target": {
+                  "url": "https://cycle-storage.example/wall-rack",
+                  "score": null
+                }
+              }
+            ]
+          }
+        },
+        "citation_evidence": [
+          {
+            "id": "unavailable-wall-capture",
+            "kind": "saved_response",
+            "provider": "synthetic-capture",
+            "surface": "google-ai-overview",
+            "keyword": "bike rack for a rental apartment",
+            "country": "us",
+            "observed_at": "2026-12-02T10:00:00Z",
+            "capture_ref": "https://captures.example/wall-rack-us",
+            "feature": {
+              "state": "unknown"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
