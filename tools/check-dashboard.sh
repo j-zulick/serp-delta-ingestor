@@ -258,6 +258,31 @@ const test = `<script type="module">
   await upload(JSON.stringify(changedTriage), "changed-triage.json");
   await decisionVisible("held");
   require(!report.textContent.includes("Updated page preview"), "changed evidence requires a new decision");
+  document.body.dataset.smokePhase = "imported triage coverage";
+  const freshTriage = () => JSON.parse(${quoted(readFileSync(triage, "utf8"))});
+  const unknownTarget = freshTriage();
+  unknownTarget.result.cases[0].coverage.target_score = null;
+  await upload(JSON.stringify(unknownTarget), "unknown-target.json");
+  require(!report.querySelector('[data-triage-decision="propose_edit"]') &&
+    report.textContent.includes("unavailable score remains unknown") &&
+    !report.querySelector(".editorial-handoff form") &&
+    !report.textContent.includes("Updated page preview"), "unknown target prevents a fresh approval");
+  const unknownCompetitor = JSON.parse(triageHandoff);
+  unknownCompetitor.cases[0].coverage.competitor_avg_score = null;
+  await upload(JSON.stringify(unknownCompetitor), "unknown-competitor.json");
+  require(!report.querySelector(".editorial-handoff form") &&
+    !report.textContent.includes("Updated page preview"), "unknown competitor prevents approval replay");
+  const zeroTarget = freshTriage();
+  zeroTarget.result.cases[0].coverage.target_score = 0;
+  await upload(JSON.stringify(zeroTarget), "zero-target.json");
+  const zeroProposal = report.querySelector('[data-triage-decision="propose_edit"]');
+  require(zeroProposal?.textContent.includes("Target 0") &&
+    zeroProposal.querySelector(".editorial-handoff form"), "known zero still supports review");
+  const noGap = freshTriage();
+  noGap.result.cases[0].coverage.target_score = 100;
+  await upload(JSON.stringify(noGap), "no-coverage-gap.json");
+  require(!report.querySelector(".editorial-handoff form") &&
+    report.textContent.includes("Review other topics"), "no coverage gap stays in investigation");
   document.body.dataset.smoke = "passed";
 </script>`;
 writeFileSync(output, html.replace(/<\/body>\s*<\/html>\s*$/i, closing => test + closing));

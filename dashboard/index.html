@@ -730,11 +730,23 @@ function renderCitationTriage(report) {
     JSON.stringify(report, null, 2) + "\n", "application/json"));
   overview.append(save);
   const cards = report.cases.map(row => {
-    const card = panel(outcomes[row.decision] + " · " + row.topic);
-    card.dataset.triageDecision = row.decision;
+    let { decision, reason } = row;
+    if (decision === "propose_edit") {
+      const { target_score: targetScore, competitor_avg_score: competitorScore } = row.coverage ?? {};
+      if (!Number.isInteger(targetScore) || targetScore < 0 || targetScore > 100 ||
+          !Number.isFinite(competitorScore) || competitorScore < 0 || competitorScore > 100) {
+        decision = "hold";
+        reason = row.coverage ? "coverage_unknown" : "coverage_missing";
+      } else if (targetScore >= competitorScore) {
+        decision = "investigate";
+        reason = "coverage_gap_not_shown";
+      }
+    }
+    const card = panel(outcomes[decision] + " · " + row.topic);
+    card.dataset.triageDecision = decision;
     const target = node("p");
     target.append(row.keyword + " · " + row.country + " · " + row.surface + " · ", link(row.target_url));
-    card.append(target, node("p", next[row.reason] ?? "Inspect the saved evidence."));
+    card.append(target, node("p", next[reason] ?? "Inspect the saved evidence."));
     if (row.coverage) {
       const coverage = row.coverage;
       card.append(node("p", "Content Helper coverage · " + coverage.origin + " · Target " +
@@ -767,7 +779,7 @@ function renderCitationTriage(report) {
         card.append(capture, citationList(signal.links, "No citation links recorded."));
       }
     }
-    if (row.decision === "propose_edit" && row.item?.proposal) {
+    if (decision === "propose_edit" && row.item?.proposal) {
       const citation = row.citation_evidence.find(signal => signal.id === row.item.citation_evidence?.citation?.id);
       if (citation?.kind !== "saved_response" || citation.state !== "observed" ||
           !citation.links?.includes(row.target_url) || citation.country !== row.country ||
