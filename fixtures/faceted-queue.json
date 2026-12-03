@@ -1,0 +1,363 @@
+{
+  "captures": [
+    {
+      "id": "inspection-1",
+      "context": {
+        "provider": "saved",
+        "engine": "google",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "desktop",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "winter inspection"
+      },
+      "observed_at": "2000-01-01T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/inspection",
+          "title": "winter inspection"
+        }
+      ],
+      "feature": {
+        "state": "unknown"
+      }
+    },
+    {
+      "id": "inspection-2",
+      "context": {
+        "provider": "saved",
+        "engine": "google",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "desktop",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "winter inspection"
+      },
+      "observed_at": "2000-01-02T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/inspection",
+          "title": "winter inspection"
+        }
+      ],
+      "feature": {
+        "state": "absent"
+      }
+    },
+    {
+      "id": "inspection-3",
+      "context": {
+        "provider": "saved",
+        "engine": "google",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "desktop",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "winter inspection"
+      },
+      "observed_at": "2000-01-03T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/inspection",
+          "title": "winter inspection"
+        }
+      ],
+      "feature": {
+        "state": "observed",
+        "links": [
+          "https://example.com/inspection/guide"
+        ]
+      }
+    },
+    {
+      "id": "inspection-4",
+      "context": {
+        "provider": "saved",
+        "engine": "google",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "desktop",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "winter inspection"
+      },
+      "observed_at": "2000-01-04T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/inspection",
+          "title": "winter inspection"
+        }
+      ],
+      "feature": {
+        "state": "observed",
+        "links": [
+          "https://example.com/inspection/guide"
+        ]
+      }
+    },
+    {
+      "id": "manual-1",
+      "context": {
+        "provider": "manual",
+        "engine": "bing",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "mobile",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "winter manual"
+      },
+      "observed_at": "2000-01-01T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/manual",
+          "title": "winter manual"
+        }
+      ],
+      "feature": {
+        "state": "absent"
+      }
+    },
+    {
+      "id": "manual-2",
+      "context": {
+        "provider": "manual",
+        "engine": "bing",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "mobile",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "winter manual"
+      },
+      "observed_at": "2000-01-02T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/manual",
+          "title": "winter manual"
+        }
+      ],
+      "feature": {
+        "state": "absent"
+      }
+    },
+    {
+      "id": "manual-3",
+      "context": {
+        "provider": "manual",
+        "engine": "bing",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "mobile",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "winter manual"
+      },
+      "observed_at": "2000-01-03T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/manual",
+          "title": "winter manual"
+        }
+      ],
+      "feature": {
+        "state": "absent"
+      }
+    },
+    {
+      "id": "lights-1",
+      "context": {
+        "provider": "saved",
+        "engine": "google",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "mobile",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "dashboard lights"
+      },
+      "observed_at": "2000-01-01T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/lights",
+          "title": "dashboard lights"
+        }
+      ],
+      "feature": {
+        "state": "observed",
+        "links": [
+          "https://example.com/lights/guide"
+        ]
+      }
+    },
+    {
+      "id": "lights-2",
+      "context": {
+        "provider": "saved",
+        "engine": "google",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "mobile",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "dashboard lights"
+      },
+      "observed_at": "2000-01-02T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/lights",
+          "title": "dashboard lights"
+        }
+      ],
+      "feature": {
+        "state": "unknown"
+      }
+    },
+    {
+      "id": "lights-3",
+      "context": {
+        "provider": "saved",
+        "engine": "google",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "mobile",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "dashboard lights"
+      },
+      "observed_at": "2000-01-03T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/lights",
+          "title": "dashboard lights"
+        }
+      ],
+      "feature": {
+        "state": "observed",
+        "links": [
+          "https://example.com/lights/guide"
+        ]
+      }
+    },
+    {
+      "id": "tires-1",
+      "context": {
+        "provider": "manual",
+        "engine": "bing",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "desktop",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "tire rotation"
+      },
+      "observed_at": "2000-01-01T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/tires",
+          "title": "tire rotation"
+        }
+      ],
+      "feature": {
+        "state": "observed",
+        "links": [
+          "https://example.com/tires/guide"
+        ]
+      }
+    },
+    {
+      "id": "tires-2",
+      "context": {
+        "provider": "manual",
+        "engine": "bing",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "desktop",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "tire rotation"
+      },
+      "observed_at": "2000-01-02T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/tires",
+          "title": "tire rotation"
+        }
+      ],
+      "feature": {
+        "state": "observed",
+        "links": [
+          "https://example.com/tires/guide"
+        ]
+      }
+    },
+    {
+      "id": "tires-3",
+      "context": {
+        "provider": "manual",
+        "engine": "bing",
+        "market": "us",
+        "location": "Example City",
+        "language": "en",
+        "device": "desktop",
+        "depth": 3,
+        "session": "signed_out",
+        "query": "tire rotation"
+      },
+      "observed_at": "2000-01-03T12:00:00Z",
+      "coverage": "complete",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://example.com/tires",
+          "title": "tire rotation"
+        }
+      ],
+      "feature": {
+        "state": "observed",
+        "links": [
+          "https://example.com/tires/guide"
+        ]
+      }
+    }
+  ]
+}

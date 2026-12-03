@@ -144,6 +144,7 @@ const test = `<script type="module">
   require(!report.querySelector("tbody tr"), "held receipt hides ranking deltas");
   await upload(${quoted(readFileSync(history, "utf8"))}, ${quoted(basename(history))});
   verifyBrakePads();
+  require(!report.querySelector(".queue-actions a") && !location.hash, "import has no URL sharing");
   document.body.dataset.smokePhase = "record approval";
   choose(document.querySelector("#queue-item"), "0");
   const form = document.querySelector(".editorial-handoff form");
@@ -198,17 +199,38 @@ const test = `<script type="module">
   await decisionVisible("held");
   require(report.textContent.includes("Record a new decision") &&
     !report.textContent.includes("Updated page preview"), "stale revision blocks the preview");
+  document.body.dataset.smokePhase = "faceted fixture";
+  choose(select, "facets");
+  const search = document.querySelector("#queue-search");
+  const watch = report.querySelector('input[name="decision"][value="watch"]');
+  const review = report.querySelector('input[name="decision"][value="review"]');
+  const mobile = report.querySelector('input[name="device"][value="mobile"]');
+  const summary = report.querySelector(".queue-results");
+  require(summary.textContent.includes("4 of 4"), "full faceted fixture");
+  watch.focus();
+  watch.click();
+  review.click();
+  mobile.click();
+  require(document.activeElement === watch, "filter update retains focus");
+  require(review.checked && review.parentElement.textContent.includes("(0)"), "selected zero-count value preserved");
+  require(summary.textContent.includes("1 of 4") && document.querySelector(".queue-detail").textContent.includes("winter manual"), "OR within decision, AND across devices");
+  search.value = "nonpublic-demo-token";
+  search.dispatchEvent(new Event("input"));
+  require(summary.textContent.includes("No items match") && document.querySelector("#queue-item").disabled, "no-match view");
+  const fixtureLink = report.querySelector(".queue-actions a");
+  require(!fixtureLink.href.includes("nonpublic-demo-token"), "typed query stays out of link");
+  const hashUpdate = new Promise(resolve => window.addEventListener("hashchange", resolve, { once: true }));
+  fixtureLink.click();
+  await hashUpdate;
+  require(report.querySelector('input[name="device"][value="mobile"]').checked &&
+    report.querySelector(".queue-results").textContent.includes("1 of 4"), "fixture link restores selected facets");
+  report.querySelector(".queue-actions button").click();
+  require(report.querySelector(".queue-results").textContent.includes("4 of 4"), "clear filters restores all items");
+  require(document.documentElement.scrollWidth <= innerWidth, "faceted layout fits viewport");
   document.body.dataset.smoke = "passed";
 </script>`;
 writeFileSync(output, html.replace(/<\/body>\s*<\/html>\s*$/i, closing => test + closing));
 JS
-flags=(--headless --disable-background-networking --disable-extensions --no-first-run --virtual-time-budget=5000 --dump-dom)
+flags=(--headless --disable-background-networking --disable-extensions --no-first-run "--window-size=${DASHBOARD_WINDOW_SIZE:-1280,900}")
 if [[ "${CI:-}" == true ]]; then flags+=(--no-sandbox --disable-dev-shm-usage); fi
-"$CHROME" "${flags[@]}" --user-data-dir="$scratch/profile" "file://$scratch/check.html" > "$scratch/dom.html"
-node --input-type=module - "$scratch/dom.html" <<'JS'
-import { readFileSync } from "node:fs";
-const html = readFileSync(process.argv[2], "utf8");
-const body = html.match(/<body(?:\s[^>]*)?>/)?.[0] ?? "";
-if (!body.includes('data-smoke="passed"')) throw new Error("Dashboard smoke failed: " + body);
-console.log("Dashboard smoke passed");
-JS
+node tools/dashboard/check-chrome.mjs "$CHROME" "$scratch/check.html" "${flags[@]}" --user-data-dir="$scratch/profile"

@@ -1,3 +1,9 @@
+# 1.1.0
+
+- Search saved editorial contexts and combine decision, device, provider/engine, AI Overview coverage, and reason filters.
+- Inspect counts for each facet under the other active filters, including zero matches. Coverage reflects the saved decision window and distinguishes verified absence, mixed observations, and unknown coverage.
+- Link to built-in fixture filters. Imported receipts and search text stay local, and filtering preserves the existing editorial packet and approval workflow.
+
 # 1.0.0
 
 - Record a local editorial approval, revision request, or dismissal for the brake-pad case.
