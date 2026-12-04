@@ -1,0 +1,51 @@
+{
+  "schema": "serp-delta-act-or-hold-key/1",
+  "blind_input": "fixtures/act-or-hold-exercise.json",
+  "origin": "Independently authored synthetic exercise. Every page, record, score and capture is invented. No Ahrefs call, interview or private screenshot was used.",
+  "frozen": {
+    "editorial_question": "Can I replace front brake pads without replacing the rotors?",
+    "market": "us",
+    "keyword": "front brake pads",
+    "surface": "google-ai-overview",
+    "target_url": "https://garage.example/guides/front-brake-pads",
+    "target_revision": "exercise-r1",
+    "section": "Pads and rotors",
+    "current_copy": "Pads and rotors are usually replaced together.",
+    "source_id": "fictional-shop-records",
+    "source_observed_at": "2026-11-30T15:00:00Z",
+    "reviewed_at": "2026-12-03T07:00:00Z"
+  },
+  "material_difference": {
+    "baseline": "packet-b",
+    "intervention": "packet-a",
+    "evidence_item": "fictional-shop-records/example-sedan-front-us/rotor-measurement",
+    "note": "The packets are identical except for this one source record and the case ID."
+  },
+  "expected": {
+    "packet-a": { "decision": "propose_edit", "reason": "source_backed_gap", "approval": "pending_human_review" },
+    "packet-b": { "decision": "hold", "reason": "source_passage_missing", "approval": null }
+  },
+  "fictional_editor_response": {
+    "label": "Fictional editor response written for this exercise. It is not a real person, interview or recorded decision.",
+    "packet-a": {
+      "call": "act",
+      "action": "Send the proposed sentence to review for the Pads and rotors section.",
+      "why": "The page is cited in the saved US AI Overview capture, its topic score (31) trails the competitor average (68), and the new copy quotes a rotor measurement for the same vehicle scope.",
+      "would_reverse": [
+        "The rotor measurement is removed, superseded, or falls below the stamped 25.0 mm minimum.",
+        "The measurement belongs to another vehicle or market scope.",
+        "The saved capture no longer lists the exact target URL for this keyword, market and surface.",
+        "The target topic score is unknown or no longer trails the competitor average.",
+        "The page revision differs from exercise-r1."
+      ]
+    },
+    "packet-b": {
+      "call": "hold",
+      "action": "Keep the current copy and request a rotor measurement for this vehicle.",
+      "why": "The coverage gap and citation are the same as packet A, but the catalog line only says the parts are sold separately and the matching sentence belongs to a different vehicle.",
+      "would_reverse": [
+        "A dated measurement for the same vehicle scope shows both rotors above the minimum thickness."
+      ]
+    }
+  }
+}
