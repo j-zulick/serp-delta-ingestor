@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { searchEditorialReview } from "../src/content-work.mjs";
 import { reviewCaptureHistory } from "../src/capture-history.mjs";
+import { reviewCitationTriage } from "../src/citation-triage.mjs";
 import { createEditorialHandoff } from "../src/editorial-handoff.mjs";
 import { createQueueFilters } from "./dashboard/queue.mjs";
 
@@ -19,6 +20,7 @@ const reports = JSON.stringify({
   brake_pads: reviewCaptureHistory(brakePads),
   history: reviewCaptureHistory(JSON.parse(await read("fixtures/history.json"))),
   facets: reviewCaptureHistory(JSON.parse(await read("fixtures/faceted-queue.json"))),
+  triage: reviewCitationTriage(JSON.parse(await read("fixtures/citation-triage.json")).citation_triage),
   ready: searchEditorialReview(input),
   coverage: searchEditorialReview(coverage),
   context: searchEditorialReview(context),

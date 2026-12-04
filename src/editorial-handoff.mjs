@@ -40,7 +40,10 @@ export function createEditorialHandoff() {
     }
     const target_url = page.href;
     const [base_sha256, draft_sha256] = await Promise.all([sha256(base), sha256(draft)]);
-    return { target_url, base_revision, base_sha256, draft_sha256, draft };
+    const evidence_sha256 = item.citation_evidence === undefined ? undefined
+      : await sha256([item.citation_evidence, proposal.sections.map(section => section.citations)]);
+    return { target_url, base_revision, base_sha256, draft_sha256,
+      ...(evidence_sha256 !== undefined && { evidence_sha256 }), draft };
   }
 
   function readDecision({ decision, reviewer, rationale, recorded_at }) {
@@ -66,8 +69,9 @@ export function createEditorialHandoff() {
   async function replay(item, receipt) {
     if (receipt?.schema !== "serp-delta-editorial-decision/1") throw new TypeError("Choose a valid decision receipt.");
     const { draft, ...binding } = await fingerprint(item);
-    if (Object.entries(binding).some(([key, value]) => receipt[key] !== value)) {
-      throw new TypeError("The target, base revision, or proposed copy changed. Record a new decision.");
+    if (receipt.evidence_sha256 !== binding.evidence_sha256 ||
+        Object.entries(binding).some(([key, value]) => receipt[key] !== value)) {
+      throw new TypeError("The target, base revision, proposed copy, or bound evidence changed. Record a new decision.");
     }
     const decision = readDecision(receipt);
     if (decision.decision !== "approve") return null;
@@ -76,6 +80,7 @@ export function createEditorialHandoff() {
       target_url: binding.target_url,
       base_revision: binding.base_revision,
       draft_sha256: binding.draft_sha256,
+      ...(binding.evidence_sha256 !== undefined && { evidence_sha256: binding.evidence_sha256 }),
       title: item.proposal.title,
       sections: draft,
     };

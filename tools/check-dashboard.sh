@@ -26,10 +26,11 @@ input.search.after.coverage = "partial";
 writeFileSync(process.argv[2], JSON.stringify(input));
 JS
 npm run agent --silent -- "$scratch/held-input.json" > "$scratch/held-receipt.json"
-node --input-type=module - "$scratch/check.html" "$dashboard" "$receipt" "$scratch/held-receipt.json" "$scratch/pair-receipt.json" <<'JS'
+npm run agent --silent -- fixtures/citation-triage.json > "$scratch/triage-receipt.json"
+node --input-type=module - "$scratch/check.html" "$dashboard" "$receipt" "$scratch/held-receipt.json" "$scratch/pair-receipt.json" "$scratch/triage-receipt.json" <<'JS'
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename } from "node:path";
-const [output, dashboard, history, held, ready] = process.argv.slice(2);
+const [output, dashboard, history, held, ready, triage] = process.argv.slice(2);
 const html = readFileSync(dashboard, "utf8");
 const quoted = text => JSON.stringify(text).replaceAll("<", "\\u003c");
 const test = `<script type="module">
@@ -227,6 +228,61 @@ const test = `<script type="module">
   report.querySelector(".queue-actions button").click();
   require(report.querySelector(".queue-results").textContent.includes("4 of 4"), "clear filters restores all items");
   require(document.documentElement.scrollWidth <= innerWidth, "faceted layout fits viewport");
+  document.body.dataset.smokePhase = "citation triage";
+  function verifyTriage() {
+    const proposal = report.querySelector('[data-triage-decision="propose_edit"]');
+    require(report.dataset.status === "triage_ready" && proposal?.textContent.includes("synthetic"), "synthetic proposal");
+    require(proposal.querySelector('a[href="https://captures.example/rental-bikes-us"]'), "saved capture can be traced");
+    require(proposal.querySelector("details").textContent.includes("Rank 2 · 80"), "competing page score is visible");
+    const investigate = report.querySelector('[data-triage-decision="investigate"]');
+    const hold = report.querySelector('[data-triage-decision="hold"]');
+    require(investigate.textContent.includes("Provider-reported pair") && !investigate.querySelector("form"), "lead stays in investigation");
+    require(hold.textContent.includes("Target Unknown") && !hold.querySelector("form"), "missing coverage stays held");
+  }
+  choose(select, "triage");
+  verifyTriage();
+  await upload(${quoted(readFileSync(triage, "utf8"))}, ${quoted(basename(triage))});
+  verifyTriage();
+  const triageForm = report.querySelector(".editorial-handoff form");
+  triageForm.querySelector("input").value = "Fixture editor";
+  triageForm.querySelector("textarea").value = "The saved citation and installation excerpt support the edit.";
+  triageForm.querySelector("select").value = "approve";
+  const triageApproved = decisionVisible("approve");
+  triageForm.requestSubmit();
+  await triageApproved;
+  const triageHandoff = await exported("Download editorial handoff", "serp-delta-citation-triage.json");
+  await upload(triageHandoff, "approved-triage.json");
+  await decisionVisible("approve");
+  const changedTriage = JSON.parse(triageHandoff);
+  changedTriage.cases[0].coverage.target_score += 1;
+  await upload(JSON.stringify(changedTriage), "changed-triage.json");
+  await decisionVisible("held");
+  require(!report.textContent.includes("Updated page preview"), "changed evidence requires a new decision");
+  document.body.dataset.smokePhase = "imported triage coverage";
+  const freshTriage = () => JSON.parse(${quoted(readFileSync(triage, "utf8"))});
+  const unknownTarget = freshTriage();
+  unknownTarget.result.cases[0].coverage.target_score = null;
+  await upload(JSON.stringify(unknownTarget), "unknown-target.json");
+  require(!report.querySelector('[data-triage-decision="propose_edit"]') &&
+    report.textContent.includes("unavailable score remains unknown") &&
+    !report.querySelector(".editorial-handoff form") &&
+    !report.textContent.includes("Updated page preview"), "unknown target prevents a fresh approval");
+  const unknownCompetitor = JSON.parse(triageHandoff);
+  unknownCompetitor.cases[0].coverage.competitor_avg_score = null;
+  await upload(JSON.stringify(unknownCompetitor), "unknown-competitor.json");
+  require(!report.querySelector(".editorial-handoff form") &&
+    !report.textContent.includes("Updated page preview"), "unknown competitor prevents approval replay");
+  const zeroTarget = freshTriage();
+  zeroTarget.result.cases[0].coverage.target_score = 0;
+  await upload(JSON.stringify(zeroTarget), "zero-target.json");
+  const zeroProposal = report.querySelector('[data-triage-decision="propose_edit"]');
+  require(zeroProposal?.textContent.includes("Target 0") &&
+    zeroProposal.querySelector(".editorial-handoff form"), "known zero still supports review");
+  const noGap = freshTriage();
+  noGap.result.cases[0].coverage.target_score = 100;
+  await upload(JSON.stringify(noGap), "no-coverage-gap.json");
+  require(!report.querySelector(".editorial-handoff form") &&
+    report.textContent.includes("Review other topics"), "no coverage gap stays in investigation");
   document.body.dataset.smoke = "passed";
 </script>`;
 writeFileSync(output, html.replace(/<\/body>\s*<\/html>\s*$/i, closing => test + closing));

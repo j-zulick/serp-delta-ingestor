@@ -2,6 +2,24 @@
 
 Turn saved search captures into an evidence-backed editorial queue, or compare two captures and prepare a page revision.
 
+## Decide whether an AI citation deserves an edit
+
+An editor reviewing a bike-storage page can compare its saved Ahrefs AI Content Helper topic score with the competitor average, then inspect the citation and source passage before changing the copy. The synthetic demo yields one proposed edit, one lead to investigate, and one hold.
+
+```sh
+npm run agent --silent -- fixtures/citation-triage.json > triage-receipt.json
+```
+
+Open `dashboard/index.html`, choose **AI Citation Triage**, or load the receipt. Inspect the proposed copy and its exact excerpt. A recorded approval creates a local preview and exports a receipt that can be reopened. Changes to the bound copy or evidence require a new decision.
+
+Pass the fixture's `citation_triage` object to the CLI or MCP tool. Each case identifies the target URL, keyword, country, answer surface, and topic. For a real review, wrap an authorized saved Content Helper response with its receipt ID, keyword, country, and observation timestamp. The runner reads the matching topic, the SERP date, the target score, and the competitor average and page scores. It keeps missing scores unknown. [Example input](fixtures/citation-triage.json) · [Ahrefs AI Content Helper API](https://docs.ahrefs.com/en/api/reference/content-helper/get-topics)
+
+In a connected Ahrefs MCP client, select the `content-helper` tool category and inspect the advertised Topics operation. With authorization for the API-unit charge, request the keyword, country, and target URL, then save the response locally and pass it to the triage runner. The bundled replay uses synthetic data and requires no Ahrefs connection. [Ahrefs MCP tool categories](https://docs.ahrefs.com/en/mcp/docs/tool-categories)
+
+A gap can justify a proposed edit when a saved response contains the exact URL in the same keyword, market, and answer surface, and the page revision has a supporting passage. Coverage and citation observations must fall within 30 days of the recorded review time. Aggregate counts and provider-reported query and URL pairs are leads. The example uses invented pages and measurements.
+
+The distinction between reporting trends and inspecting a specific answer draws on [Bing Webmaster Tools AI Performance reporting](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/).
+
 ## Brake-pad case study
 
 In an author-reported Ahrefs observation from a private screenshot for **brakes**, AutoZone’s brake-pad page appeared organically on November 20, 2026, and appeared in both organic results and AI Overview sources on November 26. Run the keyless synthetic replay to see a cited editorial proposal alongside excluded and held questions. [Case study and Ahrefs MCP handoff](docs/brake-pad-case-study.md)
