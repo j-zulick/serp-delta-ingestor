@@ -28,6 +28,12 @@ In an author-reported Ahrefs observation from a private screenshot for **brakes*
 npm run agent --silent -- fixtures/brake-pad-case.json > brake-pad-receipt.json
 ```
 
+To practice the decision, use the [act-or-hold exercise](docs/brake-pad-case-study.md#act-or-hold-exercise). It provides a blind fictional input, a separate key, and a matched baseline and intervention that differ by one rotor measurement.
+
+```sh
+npm run agent --silent -- fixtures/act-or-hold-exercise.json > act-or-hold-receipt.json
+```
+
 ## Review an exact page edit
 
 Open the brake-pad case and select the review item. Compare the existing text, proposed text, and supporting quote. Record a reviewer label and rationale, then **Approve**, **Request revision**, or **Dismiss**. Approval renders the local page preview. Download the editorial handoff JSON and updated page HTML. Load the handoff JSON to replay its decision and verify the same revision and copy. The reviewer label is supplied locally.

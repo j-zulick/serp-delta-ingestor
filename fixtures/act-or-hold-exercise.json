@@ -1,0 +1,265 @@
+{
+  "citation_triage": {
+    "reviewed_at": "2026-12-03T07:00:00Z",
+    "cases": [
+      {
+        "id": "packet-a",
+        "keyword": "front brake pads",
+        "country": "us",
+        "surface": "google-ai-overview",
+        "topic": "Replacing pads without rotors",
+        "target_url": "https://garage.example/guides/front-brake-pads",
+        "target_revision": "exercise-r1",
+        "content_helper": {
+          "id": "coverage-pads-without-rotors",
+          "synthetic": true,
+          "keyword": "front brake pads",
+          "country": "us",
+          "observed_at": "2026-12-02T10:00:00Z",
+          "response": {
+            "topics": [
+              {
+                "topic": "Replacing pads without rotors",
+                "serp_date": "2026-12-01",
+                "avg_score": 68,
+                "pages": [
+                  {
+                    "url": "https://brake-guide.example/pads-only",
+                    "position": 1,
+                    "score": 74
+                  },
+                  {
+                    "url": "https://auto-answers.example/rotors",
+                    "position": 2,
+                    "score": 62
+                  },
+                  {
+                    "url": "https://parts-forum.example/thread",
+                    "position": 3,
+                    "score": null
+                  }
+                ],
+                "target": {
+                  "url": "https://garage.example/guides/front-brake-pads",
+                  "score": 31
+                }
+              }
+            ]
+          }
+        },
+        "citation_evidence": [
+          {
+            "id": "capture-front-brake-pads-us",
+            "kind": "saved_response",
+            "provider": "synthetic-capture",
+            "surface": "google-ai-overview",
+            "keyword": "front brake pads",
+            "country": "us",
+            "observed_at": "2026-12-02T10:00:00Z",
+            "capture_ref": "https://captures.example/front-brake-pads-us",
+            "feature": {
+              "state": "observed",
+              "links": [
+                "https://garage.example/guides/front-brake-pads",
+                "https://brake-guide.example/pads-only"
+              ]
+            }
+          }
+        ],
+        "brief": {
+          "title": "Front brake pads demo guide",
+          "revision": "exercise-r1",
+          "page": {
+            "type": "Article",
+            "title": "Front brake pads demo guide",
+            "url": "https://garage.example/guides/front-brake-pads",
+            "description": "Fictional page for the act-or-hold exercise.",
+            "published_at": "2026-11-15T10:00:00Z",
+            "author": {
+              "type": "Organization",
+              "name": "Example Garage"
+            }
+          },
+          "sections": [
+            {
+              "heading": "Pads and rotors",
+              "before_text": "Pads and rotors are usually replaced together.",
+              "request": {
+                "scope": "example-sedan-front-us",
+                "topic": "pads-without-rotors",
+                "question": "Can I replace front brake pads without replacing the rotors?",
+                "feeds": [
+                  {
+                    "schema": "evidence-feed/1",
+                    "source_id": "fictional-shop-records",
+                    "records": [
+                      {
+                        "id": "pad-and-rotor-catalog",
+                        "scope": "example-sedan-front-us",
+                        "kind": "catalog",
+                        "title": "Fictional parts catalog line",
+                        "text": "Pad set and rotor pair are sold as separate catalog items.",
+                        "url": "https://shop-records.example/example-sedan/catalog",
+                        "observed_at": "2026-11-30T15:00:00Z",
+                        "topics": [
+                          "pads-without-rotors"
+                        ]
+                      },
+                      {
+                        "id": "wagon-inspection",
+                        "scope": "example-wagon-front-us",
+                        "kind": "inspection",
+                        "title": "Fictional inspection, different vehicle",
+                        "text": "On the fictional wagon, the front brake pads can be replaced without replacing the rotors.",
+                        "url": "https://shop-records.example/example-wagon/inspection",
+                        "observed_at": "2026-11-30T15:00:00Z",
+                        "topics": [
+                          "pads-without-rotors"
+                        ]
+                      },
+                      {
+                        "id": "rotor-measurement",
+                        "scope": "example-sedan-front-us",
+                        "kind": "inspection",
+                        "title": "Fictional rotor inspection",
+                        "text": "On the fictional Example Sedan, the front brake pads can be replaced without replacing the rotors: both rotors measure 26.4 mm against a 25.0 mm minimum.",
+                        "url": "https://shop-records.example/example-sedan/inspection",
+                        "observed_at": "2026-11-30T15:00:00Z",
+                        "topics": [
+                          "pads-without-rotors"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "packet-b",
+        "keyword": "front brake pads",
+        "country": "us",
+        "surface": "google-ai-overview",
+        "topic": "Replacing pads without rotors",
+        "target_url": "https://garage.example/guides/front-brake-pads",
+        "target_revision": "exercise-r1",
+        "content_helper": {
+          "id": "coverage-pads-without-rotors",
+          "synthetic": true,
+          "keyword": "front brake pads",
+          "country": "us",
+          "observed_at": "2026-12-02T10:00:00Z",
+          "response": {
+            "topics": [
+              {
+                "topic": "Replacing pads without rotors",
+                "serp_date": "2026-12-01",
+                "avg_score": 68,
+                "pages": [
+                  {
+                    "url": "https://brake-guide.example/pads-only",
+                    "position": 1,
+                    "score": 74
+                  },
+                  {
+                    "url": "https://auto-answers.example/rotors",
+                    "position": 2,
+                    "score": 62
+                  },
+                  {
+                    "url": "https://parts-forum.example/thread",
+                    "position": 3,
+                    "score": null
+                  }
+                ],
+                "target": {
+                  "url": "https://garage.example/guides/front-brake-pads",
+                  "score": 31
+                }
+              }
+            ]
+          }
+        },
+        "citation_evidence": [
+          {
+            "id": "capture-front-brake-pads-us",
+            "kind": "saved_response",
+            "provider": "synthetic-capture",
+            "surface": "google-ai-overview",
+            "keyword": "front brake pads",
+            "country": "us",
+            "observed_at": "2026-12-02T10:00:00Z",
+            "capture_ref": "https://captures.example/front-brake-pads-us",
+            "feature": {
+              "state": "observed",
+              "links": [
+                "https://garage.example/guides/front-brake-pads",
+                "https://brake-guide.example/pads-only"
+              ]
+            }
+          }
+        ],
+        "brief": {
+          "title": "Front brake pads demo guide",
+          "revision": "exercise-r1",
+          "page": {
+            "type": "Article",
+            "title": "Front brake pads demo guide",
+            "url": "https://garage.example/guides/front-brake-pads",
+            "description": "Fictional page for the act-or-hold exercise.",
+            "published_at": "2026-11-15T10:00:00Z",
+            "author": {
+              "type": "Organization",
+              "name": "Example Garage"
+            }
+          },
+          "sections": [
+            {
+              "heading": "Pads and rotors",
+              "before_text": "Pads and rotors are usually replaced together.",
+              "request": {
+                "scope": "example-sedan-front-us",
+                "topic": "pads-without-rotors",
+                "question": "Can I replace front brake pads without replacing the rotors?",
+                "feeds": [
+                  {
+                    "schema": "evidence-feed/1",
+                    "source_id": "fictional-shop-records",
+                    "records": [
+                      {
+                        "id": "pad-and-rotor-catalog",
+                        "scope": "example-sedan-front-us",
+                        "kind": "catalog",
+                        "title": "Fictional parts catalog line",
+                        "text": "Pad set and rotor pair are sold as separate catalog items.",
+                        "url": "https://shop-records.example/example-sedan/catalog",
+                        "observed_at": "2026-11-30T15:00:00Z",
+                        "topics": [
+                          "pads-without-rotors"
+                        ]
+                      },
+                      {
+                        "id": "wagon-inspection",
+                        "scope": "example-wagon-front-us",
+                        "kind": "inspection",
+                        "title": "Fictional inspection, different vehicle",
+                        "text": "On the fictional wagon, the front brake pads can be replaced without replacing the rotors.",
+                        "url": "https://shop-records.example/example-wagon/inspection",
+                        "observed_at": "2026-11-30T15:00:00Z",
+                        "topics": [
+                          "pads-without-rotors"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
