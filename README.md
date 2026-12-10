@@ -20,6 +20,27 @@ A gap can justify a proposed edit when a saved response contains the exact URL i
 
 The distinction between reporting trends and inspecting a specific answer draws on [Bing Webmaster Tools AI Performance reporting](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/).
 
+### Bing counts, direct captures and change timelines
+
+Add `scope` to an aggregate to keep the Bing Webmaster Tools AI Performance exports separate: `"query"` with the grounding query in `keyword`, or `"page"` with the cited page in `url`. A page count above zero for the target URL and answer surface is a research lead. A query count alone names no page, and a count for another page is not a lead. A reported zero holds as `citation_observed_zero`; a scoped `count` of `null` means the export did not report it and holds as `citation_count_unknown`. Only a saved response that links the exact URL can support a proposed edit. A link that does not resolve to that URL, such as a redirect, stays held.
+
+A case can carry a `timeline`: the citation change window, saved dated events, and an optional exact-URL snippet comparison. The runner lists events within 7 days on the same platform and region, and always holds causal attribution: `no_nearby_event`, `overlapping_rollout`, or `contradictory_local_evidence` when the change began before every nearby event or the shown snippet differs from the page. A snippet counts only when it was captured for the case's own page, keyword and market; any other snippet is held as `off_target`. Unavailable or mismatched snippet evidence stays held. [Example input](fixtures/search-evidence-delta.json)
+
+The bundled events and pages are invented. The query and cited-page split follows Tyler Gargula's [Bing WMT AI Performance mapper](https://github.com/tylergargula/bing-webmaster-tools-map-grounding-queries), and the event fields follow JR Oakes's [Search and AI changepoints](https://github.com/jroakes/search-ai-changepoints) feed. No code or event data is copied from either; that feed's event data is CC BY 4.0, so attribute it as "Search and AI changepoints, JR Oakes" if you load it.
+
+### Optional passage check with Jev
+
+Replay the support and hold outcomes without a key:
+
+```sh
+npm run agent --silent -- fixtures/citation-triage.json --jev-recorded supporting
+npm run agent --silent -- fixtures/citation-triage.json --jev-recorded not_supporting
+```
+
+The agent CLI enables the live check only with `JEV_PASSAGE_CHECK=1` and `OPENROUTER_API_KEY`. For each proposed section it sends the proposed copy and up to 4,000 characters of its cited passage to the OpenRouter Decisions API using `typesafe/jev-1.14`, with a 15-second timeout. Use evidence you are permitted to share with the provider. The check can incur provider charges. A probability below 0.5 holds the proposal. A missing, invalid, or unavailable answer also holds it. A missing key stops the run before dispatch.
+
+The receipt records the model, threshold, source and each section’s probability. The passage-check trace binds the resulting receipt digest. The browser, MCP tool, and basic review CLI use the original keyless triage. The recorded outcomes are synthetic. Live provider behavior has not been verified.
+
 ## Brake-pad case study
 
 In an author-reported Ahrefs observation from a private screenshot for **brakes**, AutoZone’s brake-pad page appeared organically on November 20, 2026, and appeared in both organic results and AI Overview sources on November 26. Run the keyless synthetic replay to see a cited editorial proposal alongside excluded and held questions. [Case study and Ahrefs MCP handoff](docs/brake-pad-case-study.md)
