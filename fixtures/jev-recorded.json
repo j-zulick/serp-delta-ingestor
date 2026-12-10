@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "note": "Synthetic recorded answers for the keyless demo and tests. No model was called: each response body was written by hand in the shape the OpenRouter Decisions API returns to PageVet's Jev check (answers.supported.noul). The not_supporting answer is an invented negative control that exercises the hold path; the demo passage in fact matches the proposed copy.",
+  "model": "typesafe/jev-1.14",
+  "scenarios": {
+    "supporting": [
+      {
+        "case_id": "freestanding-rack",
+        "heading": "Installation",
+        "claim": "The freestanding rack sits on the floor and needs no wall screws for installation.",
+        "passage": "The freestanding rack sits on the floor and needs no wall screws for installation.",
+        "response": { "answers": { "supported": { "noul": 0.93 } } }
+      }
+    ],
+    "not_supporting": [
+      {
+        "case_id": "freestanding-rack",
+        "heading": "Installation",
+        "claim": "The freestanding rack sits on the floor and needs no wall screws for installation.",
+        "passage": "The freestanding rack sits on the floor and needs no wall screws for installation.",
+        "response": { "answers": { "supported": { "noul": 0.12 } } }
+      }
+    ]
+  }
+}

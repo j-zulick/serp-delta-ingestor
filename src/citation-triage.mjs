@@ -1,4 +1,5 @@
 import { digest } from "./agent-harness/json.mjs";
+import { reviewTimeline } from "./change-timeline.mjs";
 import { buildEditorialBrief } from "./content-work.mjs";
 import { textValue, timestamp, token, webUrl } from "./feed.mjs";
 import { savedFeature } from "./search-features.mjs";
@@ -62,8 +63,16 @@ function readSignal(entry) {
     kind: entry.kind,
   };
   if (entry.kind === "aggregate") {
-    if (!Number.isSafeInteger(entry.count) || entry.count < 0) throw new TypeError("Invalid aggregate count");
-    return { ...signal, count: entry.count };
+    // A scoped count may be null: the export did not report it. Zero means the provider reported none.
+    if ((entry.scope === undefined || entry.count !== null) && (!Number.isSafeInteger(entry.count) || entry.count < 0)) {
+      throw new TypeError("Invalid aggregate count");
+    }
+    if (entry.scope === undefined) return { ...signal, count: entry.count };
+    if (entry.scope === "query") {
+      return { ...signal, scope: "query", keyword: textValue(entry.keyword, "aggregate query", 180), count: entry.count };
+    }
+    if (entry.scope === "page") return { ...signal, scope: "page", url: webUrl(entry.url), count: entry.count };
+    throw new TypeError("Unknown aggregate scope");
   }
   const keyword = textValue(entry.keyword, "citation keyword", 180);
   if (entry.kind === "provider_pair") return { ...signal, keyword, url: webUrl(entry.url) };
@@ -84,10 +93,16 @@ function chooseDecision(row, coverage, direct, signals, asOf) {
   }
   if (coverage.target_score === null || coverage.competitor_avg_score === null) return ["hold", "coverage_unknown"];
   if (!direct) {
-    const lead = signals.some(signal => fresh(signal.observed_at, asOf) && signal.country === row.country &&
-      ((signal.kind === "aggregate" && signal.count > 0) ||
-        (signal.kind === "provider_pair" && signal.keyword === row.keyword && signal.url === row.target_url)));
-    return lead ? ["investigate", "citation_unverified"] : ["hold", "citation_evidence_missing"];
+    const current = signals.filter(signal => fresh(signal.observed_at, asOf) && signal.country === row.country);
+    // A scoped page count leads only for this page and surface. A query count alone does not name a page.
+    const page = current.filter(signal => signal.kind === "aggregate" && signal.scope === "page" &&
+      signal.surface === row.surface && signal.url === row.target_url);
+    const lead = page.some(signal => signal.count > 0) || current.some(signal =>
+      (signal.kind === "aggregate" && signal.scope === undefined && signal.count > 0) ||
+      (signal.kind === "provider_pair" && signal.keyword === row.keyword && signal.url === row.target_url));
+    if (lead) return ["investigate", "citation_unverified"];
+    if (page.some(signal => signal.count === null)) return ["hold", "citation_count_unknown"];
+    return page.length ? ["hold", "citation_observed_zero"] : ["hold", "citation_evidence_missing"];
   }
   if (coverage.target_score >= coverage.competitor_avg_score) return ["investigate", "coverage_gap_not_shown"];
   return ["propose_edit", "source_backed_gap"];
@@ -132,7 +147,9 @@ function reviewCase(entry, asOf) {
       };
     }
   }
-  return { ...row, decision, reason, coverage, citation_evidence: signals, item };
+  const timeline = entry.timeline === undefined ? {} : { timeline: reviewTimeline(entry.timeline,
+    { url: row.target_url, keyword: row.keyword, country: row.country }) };
+  return { ...row, decision, reason, coverage, citation_evidence: signals, item, ...timeline };
 }
 
 export function reviewCitationTriage(input) {

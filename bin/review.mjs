@@ -22,6 +22,9 @@ try {
       Number(history !== undefined) + Number(citation_triage !== undefined) > 1) {
     throw new TypeError("Choose one review input mode");
   }
+  if (process.env.JEV_PASSAGE_CHECK === "1") {
+    console.error("JEV_PASSAGE_CHECK=1 is ignored here: bin/review.mjs does not run the Jev passage check; use npm run agent.");
+  }
   const result = citation_triage !== undefined ? reviewCitationTriage(citation_triage)
     : history !== undefined ? reviewCaptureHistory(history) : searchEditorialReview(input);
   console.log(JSON.stringify(result, null, 2));

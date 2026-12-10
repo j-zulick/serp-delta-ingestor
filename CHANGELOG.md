@@ -1,3 +1,11 @@
+# 1.3.0
+
+- Keep Bing query and cited-page counts separate. Only a page count for the target URL is a lead; reported zero and unreported counts hold with distinct reasons.
+- Add a change timeline that lists nearby dated events and holds causal attribution, using the exact-URL snippet comparison as local evidence only when it matches the case's page, keyword and market.
+
+- Add an optional, off-by-default Jev passage check for CLI citation triage. An unsupported or unavailable response holds the proposal. Replay synthetic outcomes with no key.
+- Live provider calls were not exercised for this release.
+
 # 1.2.0
 
 - Compare saved Ahrefs AI Content Helper topic scores with the evidence an editor would need to revise an exact page.
