@@ -95,7 +95,7 @@ export async function checkPassages(report, { ask, model = passageCheck.model, t
       const passage = section.citations.map(citation => citation.quote).join("\n\n");
       const value = await probability(ask, section.proposed_text, passage);
       values.push(value);
-      sections.push({ heading: section.heading, probability: value === null ? null : Math.round(value * 10_000) / 10_000 });
+      sections.push({ heading: section.heading, probability: value });
     }
     const outcome = values.some(value => value === null) ? "unavailable"
       : values.some(value => value < threshold) ? "not_supporting" : "supported";

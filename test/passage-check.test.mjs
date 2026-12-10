@@ -75,6 +75,15 @@ test("on, without support: the proposal becomes a hold", async () => {
   assert.equal(row.passage_check.sections[0].probability, 0.2);
 });
 
+test("a receipt preserves probabilities on either side of the hold threshold", async () => {
+  const { checkPassages } = await load();
+  for (const [probability, decision] of [[0.49999, "hold"], [0.5, "propose_edit"]]) {
+    const [row] = (await checkPassages(reviewCitationTriage(fixture), { ask: async () => probability })).cases;
+    assert.equal(row.decision, decision);
+    assert.equal(row.passage_check.sections[0].probability, probability);
+  }
+});
+
 test("on, with no answer, an error or a timeout: the proposal holds as unavailable", async () => {
   const { checkPassages, openRouterJev } = await load();
   const never = (_url, { signal }) => new Promise((_resolve, reject) => {
