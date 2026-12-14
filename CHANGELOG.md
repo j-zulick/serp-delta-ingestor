@@ -1,3 +1,12 @@
+# 1.5.0
+
+[Try the decision brief and operator guide](https://github.com/j-zulick/serp-delta-ingestor/blob/v1.5.0/docs/operations.md) with `npm run operations` on Node.js 22 or later.
+
+- Investigate incomplete comparisons, monitor competitor citations, rank supplied passage embeddings and compare proposed questions with recorded traces.
+- Collect Search Console, GA4 and SerpApi data on demand. Check Google crawler ranges and verify OpenSearch writes by readback.
+- Evaluate consented CRM exports and paired holdouts. Run local alerts, request Crossvet review, deliver approved drafts through a gateway and check rollback observations.
+- Keep network use, writes and retention cleanup opt-in. Examples use fictional data. External integrations require configuration and live acceptance.
+
 # 1.4.0
 
 [Download the investigation dashboard](https://github.com/j-zulick/serp-delta-ingestor/releases/download/v1.4.0/search-intelligence-dashboard.html) and open it locally. Expand each question to see which evidence would change the decision.

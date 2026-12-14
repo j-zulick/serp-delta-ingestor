@@ -19,7 +19,7 @@ function chart(m) {
 }
 function panel(r) {
   const m=r.metrics, [title,advice]=actions[r.result];
-  return `<section><div class="intro"><div><small>Rollout decision</small><h2>${title}</h2></div><div><small>Difference in changes</small><strong>${number(m.difference)}</strong> clicks / page / day</div></div>
+  return `<section><div class="intro"><div><small>Rollout decision</small><h2>${title}</h2></div><div><small>Difference in changes</small><strong>${number(r.result==='repair_comparison'?null:m.difference)}</strong> clicks / page / day</div></div>
   <p>${advice}</p>${r.holds.map(x=>"<p>• "+esc(x)+"</p>").join("")}
   <div class="legend">━ Changed · ${r.sizes[0]} pages &nbsp; <span>┄ Comparison · ${r.sizes[1]} pages</span></div>
   ${chart(m)}
