@@ -28,6 +28,8 @@ jobs:
           npm test
           npm run investigate
           npm run intelligence
+          npm run operations
+          node bin/operations.mjs brief output/intelligence/example.json > output/brief.json
           node bin/intelligence.mjs output/intelligence/example.json output/replay
           cmp output/intelligence/decision.html output/replay/decision.html
           cmp output/intelligence/decision.json output/replay/decision.json
