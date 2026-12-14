@@ -8,7 +8,7 @@ version=$(node -p 'require("./package.json").version')
 tag=v$version
 archive=serp-delta-ingestor-$version.tar.gz
 assets=$1
-files=("$archive" verification-receipt.json SHA256SUMS serp-delta-ingestor-dashboard.html)
+files=("$archive" verification-receipt.json SHA256SUMS serp-delta-ingestor-dashboard.html search-intelligence-dashboard.html example-investigation.json)
 expected_assets=$(printf '%s\n' "${files[@]}" | jq -R . | jq -sc sort)
 assets=$(cd "$assets" && pwd)
 asset_paths=()
@@ -58,4 +58,7 @@ for file in "${files[@]}"; do
 done
 (cd "$scratch" && sha256sum --check SHA256SUMS)
 bash tools/check-dashboard.sh "$scratch/serp-delta-ingestor-dashboard.html" "$scratch/verification-receipt.json"
+bash tools/check-intelligence.sh "$scratch/search-intelligence-dashboard.html"
+node bin/intelligence.mjs "$scratch/example-investigation.json" "$scratch/replay"
+cmp "$scratch/search-intelligence-dashboard.html" "$scratch/replay/decision.html"
 echo "Verified public release $tag at $sha"

@@ -26,6 +26,11 @@ jobs:
           npm run build
           git diff --exit-code
           npm test
+          npm run investigate
+          npm run intelligence
+          node bin/intelligence.mjs output/intelligence/example.json output/replay
+          cmp output/intelligence/decision.html output/replay/decision.html
+          cmp output/intelligence/decision.json output/replay/decision.json
       - name: Package the exact source and agent proof
         id: package
         run: |
@@ -37,10 +42,14 @@ jobs:
           node -e 'const r = require(process.argv[1]); if (r.status !== "queue_ready" || !r.trace.length || !Object.values(r.result.counts).every(count => count === 1)) process.exit(1)' "$RUNNER_TEMP/verification-receipt.json"
           git archive --format=tar --prefix=serp-delta-ingestor/ HEAD | gzip -n > "$RUNNER_TEMP/serp-delta-ingestor-$version.tar.gz"
           cp dashboard/index.html "$RUNNER_TEMP/serp-delta-ingestor-dashboard.html"
+          cp output/intelligence/decision.html "$RUNNER_TEMP/search-intelligence-dashboard.html"
+          cp output/intelligence/example.json "$RUNNER_TEMP/example-investigation.json"
           cd "$RUNNER_TEMP"
-          sha256sum "serp-delta-ingestor-$version.tar.gz" verification-receipt.json serp-delta-ingestor-dashboard.html > SHA256SUMS
+          sha256sum "serp-delta-ingestor-$version.tar.gz" verification-receipt.json serp-delta-ingestor-dashboard.html search-intelligence-dashboard.html example-investigation.json > SHA256SUMS
       - name: Exercise the packaged dashboard and receipt
-        run: bash tools/check-dashboard.sh "$RUNNER_TEMP/serp-delta-ingestor-dashboard.html" "$RUNNER_TEMP/verification-receipt.json"
+        run: |
+          bash tools/check-intelligence.sh "$RUNNER_TEMP/search-intelligence-dashboard.html"
+          bash tools/check-dashboard.sh "$RUNNER_TEMP/serp-delta-ingestor-dashboard.html" "$RUNNER_TEMP/verification-receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: verified-release
@@ -48,6 +57,8 @@ jobs:
           path: |
             ${{ runner.temp }}/${{ steps.package.outputs.archive }}
             ${{ runner.temp }}/verification-receipt.json
+            ${{ runner.temp }}/search-intelligence-dashboard.html
+            ${{ runner.temp }}/example-investigation.json
             ${{ runner.temp }}/SHA256SUMS
             ${{ runner.temp }}/serp-delta-ingestor-dashboard.html
 

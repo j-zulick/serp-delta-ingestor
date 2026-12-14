@@ -1,0 +1,272 @@
+{
+  "kind": "fixture",
+  "case_id": "bing-direct-capture",
+  "country": "us",
+  "product": "bing",
+  "metric": "organic_clicks",
+  "minimum_gap": 5,
+  "launch_date": "2026-11-21",
+  "launch_id": "pad-template",
+  "changed": [
+    "https://garage.example/guides/front-brake-pads",
+    "https://garage.example/guides/rear-brake-pads"
+  ],
+  "untouched": [
+    "https://garage.example/guides/front-rotors",
+    "https://garage.example/guides/rear-rotors"
+  ],
+  "deployments": [
+    {
+      "id": "pad-template",
+      "date": "2026-11-21",
+      "label": "Move fitment table below the introduction",
+      "pages": [
+        "https://garage.example/guides/front-brake-pads",
+        "https://garage.example/guides/rear-brake-pads"
+      ]
+    },
+    {
+      "id": "winter-copy",
+      "date": "2026-11-23",
+      "label": "Refresh winter hub",
+      "pages": [
+        "https://garage.example/winter"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2026-11-07",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 100,
+        "https://garage.example/guides/rear-brake-pads": 96,
+        "https://garage.example/guides/front-rotors": 99,
+        "https://garage.example/guides/rear-rotors": 97
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-08",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 103,
+        "https://garage.example/guides/rear-brake-pads": 99,
+        "https://garage.example/guides/front-rotors": 102,
+        "https://garage.example/guides/rear-rotors": 100
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-09",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 106,
+        "https://garage.example/guides/rear-brake-pads": 102,
+        "https://garage.example/guides/front-rotors": 105,
+        "https://garage.example/guides/rear-rotors": 103
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-10",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 101,
+        "https://garage.example/guides/rear-brake-pads": 97,
+        "https://garage.example/guides/front-rotors": 100,
+        "https://garage.example/guides/rear-rotors": 98
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-11",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 104,
+        "https://garage.example/guides/rear-brake-pads": 100,
+        "https://garage.example/guides/front-rotors": 103,
+        "https://garage.example/guides/rear-rotors": 101
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-12",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 96,
+        "https://garage.example/guides/rear-brake-pads": 92,
+        "https://garage.example/guides/front-rotors": 95,
+        "https://garage.example/guides/rear-rotors": 93
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-13",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 104,
+        "https://garage.example/guides/rear-brake-pads": 100,
+        "https://garage.example/guides/front-rotors": 103,
+        "https://garage.example/guides/rear-rotors": 101
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-14",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 100,
+        "https://garage.example/guides/rear-brake-pads": 96,
+        "https://garage.example/guides/front-rotors": 99,
+        "https://garage.example/guides/rear-rotors": 97
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-15",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 103,
+        "https://garage.example/guides/rear-brake-pads": 99,
+        "https://garage.example/guides/front-rotors": 102,
+        "https://garage.example/guides/rear-rotors": 100
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-16",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 106,
+        "https://garage.example/guides/rear-brake-pads": 102,
+        "https://garage.example/guides/front-rotors": 105,
+        "https://garage.example/guides/rear-rotors": 103
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-17",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 101,
+        "https://garage.example/guides/rear-brake-pads": 97,
+        "https://garage.example/guides/front-rotors": 100,
+        "https://garage.example/guides/rear-rotors": 98
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-18",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 104,
+        "https://garage.example/guides/rear-brake-pads": 100,
+        "https://garage.example/guides/front-rotors": 103,
+        "https://garage.example/guides/rear-rotors": 101
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-19",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 96,
+        "https://garage.example/guides/rear-brake-pads": 92,
+        "https://garage.example/guides/front-rotors": 95,
+        "https://garage.example/guides/rear-rotors": 93
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-20",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 104,
+        "https://garage.example/guides/rear-brake-pads": 100,
+        "https://garage.example/guides/front-rotors": 103,
+        "https://garage.example/guides/rear-rotors": 101
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-21",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 80,
+        "https://garage.example/guides/rear-brake-pads": 76,
+        "https://garage.example/guides/front-rotors": 97,
+        "https://garage.example/guides/rear-rotors": 95
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-22",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 83,
+        "https://garage.example/guides/rear-brake-pads": 79,
+        "https://garage.example/guides/front-rotors": 100,
+        "https://garage.example/guides/rear-rotors": 98
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-23",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 86,
+        "https://garage.example/guides/rear-brake-pads": 82,
+        "https://garage.example/guides/front-rotors": 103,
+        "https://garage.example/guides/rear-rotors": 101
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-24",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 81,
+        "https://garage.example/guides/rear-brake-pads": 77,
+        "https://garage.example/guides/front-rotors": 98,
+        "https://garage.example/guides/rear-rotors": 96
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-25",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 84,
+        "https://garage.example/guides/rear-brake-pads": 80,
+        "https://garage.example/guides/front-rotors": 101,
+        "https://garage.example/guides/rear-rotors": 99
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-26",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 76,
+        "https://garage.example/guides/rear-brake-pads": 72,
+        "https://garage.example/guides/front-rotors": 93,
+        "https://garage.example/guides/rear-rotors": 91
+      },
+      "platform": "bing",
+      "country": "us"
+    },
+    {
+      "date": "2026-11-27",
+      "counts": {
+        "https://garage.example/guides/front-brake-pads": 84,
+        "https://garage.example/guides/rear-brake-pads": 80,
+        "https://garage.example/guides/front-rotors": 101,
+        "https://garage.example/guides/rear-rotors": 99
+      },
+      "platform": "bing",
+      "country": "us"
+    }
+  ],
+  "platform": "bing",
+  "coverage": "complete"
+}
