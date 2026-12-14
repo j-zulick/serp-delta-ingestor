@@ -1,6 +1,24 @@
 # SERP Delta Ingestor
 
-Turn saved search captures into an evidence-backed editorial queue, or compare two captures and prepare a page revision.
+SERP Delta helps SEO leads and editors decide whether to expand a page change, investigate a traffic drop or revise a specific passage. Start with saved search captures and page measurements. Every example runs offline on Node.js 22 or later.
+
+## What if traffic falls but qualified visits rise?
+
+**[Download the investigation dashboard](https://github.com/j-zulick/serp-delta-ingestor/releases/download/v1.4.0/search-intelligence-dashboard.html)** · [Example input](https://github.com/j-zulick/serp-delta-ingestor/releases/download/v1.4.0/example-investigation.json) · [How the study works](docs/intelligence.md)
+
+Open the downloaded HTML in a browser and expand the seven explanations. In this fictional brake-pad study, two redesigned pages lost 20 clicks per page per day while two comparison pages lost 2. Qualified organic sessions on the redesigned pages rose from 8 to 10 per day. The team pauses expansion and checks lead quality before deciding on a rollback. One missing AI capture leaves the citation question open.
+
+To reproduce the report from source, run `npm run intelligence` and open `output/intelligence/decision.html`. The example uses saved data formats. It requires no account, live analytics connection or OpenSearch server.
+
+## Should we expand a page-template rollout?
+
+Two brake-pad guides lost 20 organic clicks per page per day. Would you pause the rollout?
+Run `npm run investigate` on Node 22+ and open `output/rollout/review.html`.
+Expand the comparison to change just one assumption — how the untouched pages performed.
+The rollout recommendation changes while the source-backed editorial recommendation stays the same.
+
+[Review the comparison, evidence rules and optional external event import](docs/rollout.md).
+All demo data is fictional. No credentials, network or event database required.
 
 ## Decide whether an AI citation deserves an edit
 
@@ -124,4 +142,4 @@ The default coordinator uses code to determine role eligibility and execution or
 
 ## Verify
 
-Run `npm run build`, `git diff --exit-code`, and `npm test`. Run `bash tools/check-dashboard.sh` on a Chrome-capable runner to verify the comparison and hold views. The release workflow packages the exact main commit, self-contained dashboard, keyless history receipt, and SHA-256 checksums. It replays the dashboard and receipt from signed-out downloads.
+Run `npm run build`, `git diff --exit-code`, and `npm test`. Run `bash tools/check-dashboard.sh` on a Chrome-capable runner to verify the comparison and hold views. The release workflow packages the exact main commit, both standalone dashboards, the example investigation input, a keyless history receipt, and SHA-256 checksums. It replays the dashboard and receipt from signed-out downloads.

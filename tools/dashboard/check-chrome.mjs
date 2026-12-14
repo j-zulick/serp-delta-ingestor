@@ -46,7 +46,19 @@ async function check() {
   const navigation = await command("Page.navigate", { url: pathToFileURL(page).href }, sessionId);
   if (navigation.errorText) throw new Error(navigation.errorText);
   await loaded;
-  const expression = `new Promise(resolve => {
+  const expression = process.env.CHECK_INTELLIGENCE === "1" ? `(() => {
+    const panels = [...document.querySelectorAll("details")];
+    const require = (ok, message) => { if (!ok) throw Error(message); };
+    require(panels.length === 7, "Expected seven explanations");
+    require(document.body.innerText.includes("Pause expansion") && document.body.innerText.includes("Prepare an edit"), "Decisions missing");
+    require(document.body.innerText.includes("168 / 168") && document.querySelector("svg"), "Coverage or chart missing");
+    for (const panel of panels) {
+      panel.querySelector("summary").click();
+      require(panel.open && panel.querySelector("p").getBoundingClientRect().height > 0, "Panel failed to expand");
+    }
+    require(document.documentElement.scrollWidth <= innerWidth, "Horizontal overflow");
+    return {smoke:"passed"};
+  })()` : `new Promise(resolve => {
     function status() { return { ...document.body.dataset }; }
     const observer = new MutationObserver(() => {
       const result = status();

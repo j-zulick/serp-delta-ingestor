@@ -1,0 +1,7 @@
+[{
+  "event_id":"fixture-bing-layout", "title":"Fictional result layout trial",
+  "start_date":"2026-11-20", "end_date":"2026-11-22", "date_precision":"day",
+  "platforms":["bing"], "products":["bing"], "regions":["US"],
+  "source_url":"https://news.example/layout", "source_publisher":"Fictional search desk",
+  "added_date":"2026-11-21"
+}]

@@ -1,3 +1,14 @@
+# 1.4.0
+
+[Download the investigation dashboard](https://github.com/j-zulick/serp-delta-ingestor/releases/download/v1.4.0/search-intelligence-dashboard.html) and open it locally. Expand each question to see which evidence would change the decision.
+
+- Compare changed and untouched pages over two baseline weeks and a launch week. Hold decisions when coverage is incomplete or releases overlap.
+- Investigate saved Google Search Console data by device. Keep AI citations, crawler requests and qualified sessions separate.
+- Replay the fictional study with `npm run intelligence` or change the comparison in `npm run investigate`. No API keys required.
+- Optionally import dated events from [Search and AI changepoints by JR Oakes](https://github.com/jroakes/search-ai-changepoints). The event data carries a [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/). No external event dataset is bundled.
+
+The examples demonstrate software behavior. Live analytics, live OpenSearch indexing and causal business effects have not been verified.
+
 # 1.3.0
 
 - Keep Bing query and cited-page counts separate. Only a page count for the target URL is a lead; reported zero and unreported counts hold with distinct reasons.
