@@ -3,32 +3,32 @@
     "reviewed_at": "2026-12-03T07:00:00Z",
     "cases": [
       {
-        "id": "freestanding-rack",
-        "keyword": "bike rack for a rental apartment",
+        "id": "front-brake-pads",
+        "keyword": "front brake pads",
         "country": "us",
         "surface": "google-ai-overview",
-        "topic": "Rental-friendly mounting",
-        "target_url": "https://cycle-storage.example/freestanding-rack",
+        "topic": "Pads and rotors",
+        "target_url": "https://garage.example/guides/front-brake-pads",
         "target_revision": "fixture-r1",
         "content_helper": {
-          "id": "coverage-freestanding",
+          "id": "coverage-front-brake-pads",
           "synthetic": true,
-          "keyword": "bike rack for a rental apartment",
+          "keyword": "front brake pads",
           "country": "us",
           "observed_at": "2026-12-02T10:00:00Z",
           "response": {
             "topics": [
               {
-                "topic": "Rental-friendly mounting",
+                "topic": "Pads and rotors",
                 "serp_date": "2026-12-01",
                 "avg_score": 75,
                 "pages": [
-                  { "url": "https://rack-guide.example/renters", "position": 1, "score": 70 },
-                  { "url": "https://bike-and-home.example/storage", "position": 2, "score": 80 },
-                  { "url": "https://apartment-racks.example/comparison", "position": 3, "score": null }
+                  { "url": "https://service.example/guides/front-brake-pads", "position": 1, "score": 70 },
+                  { "url": "https://parts.example/catalog/brakes", "position": 2, "score": 80 },
+                  { "url": "https://workshop.example/guides/pads-and-rotors", "position": 3, "score": null }
                 ],
                 "target": {
-                  "url": "https://cycle-storage.example/freestanding-rack",
+                  "url": "https://garage.example/guides/front-brake-pads",
                   "score": 20
                 }
               }
@@ -37,59 +37,59 @@
         },
         "citation_evidence": [
           {
-            "id": "capture-rental-bikes",
+            "id": "capture-front-brake-pads",
             "kind": "saved_response",
             "provider": "synthetic-capture",
             "surface": "google-ai-overview",
-            "keyword": "bike rack for a rental apartment",
+            "keyword": "front brake pads",
             "country": "us",
             "observed_at": "2026-12-02T10:00:00Z",
-            "capture_ref": "https://captures.example/rental-bikes-us",
+            "capture_ref": "https://captures.example/front-brake-pads-us",
             "feature": {
               "state": "observed",
               "links": [
-                "https://cycle-storage.example/freestanding-rack"
+                "https://garage.example/guides/front-brake-pads"
               ]
             }
           }
         ],
         "brief": {
-          "title": "Freestanding bike rack for renters",
+          "title": "Front brake pads demo guide",
           "revision": "fixture-r1",
           "page": {
             "type": "Article",
-            "title": "Freestanding bike rack for renters",
-            "url": "https://cycle-storage.example/freestanding-rack",
-            "description": "How the fictional freestanding rack installs.",
+            "title": "Front brake pads demo guide",
+            "url": "https://garage.example/guides/front-brake-pads",
+            "description": "How to read the front brake service record.",
             "published_at": "2026-12-01T10:00:00Z",
             "author": {
               "type": "Organization",
-              "name": "Fixture Cycle Storage"
+              "name": "Example Garage"
             }
           },
           "sections": [
             {
-              "heading": "Installation",
-              "before_text": "The rack works in small apartments.",
+              "heading": "Pads and rotors",
+              "before_text": "Open the demo record for front brake work.",
               "request": {
-                "scope": "freestanding-rack-us",
-                "topic": "rental-mounting",
-                "question": "Does the freestanding rack need wall screws for installation?",
+                "scope": "front-brake-pads-us",
+                "topic": "service-scope",
+                "question": "Are pads and rotors separate line items?",
                 "feeds": [
                   {
                     "schema": "evidence-feed/1",
                     "source_id": "original-synthetic-manual",
                     "records": [
                       {
-                        "id": "installation",
-                        "scope": "freestanding-rack-us",
+                        "id": "pads-and-rotors",
+                        "scope": "front-brake-pads-us",
                         "kind": "manual",
                         "title": "Original fixture manual",
-                        "text": "The freestanding rack sits on the floor and needs no wall screws for installation.",
-                        "url": "https://manuals.example/freestanding-rack#installation",
+                        "text": "The synthetic service record lists front brake pads and rotors as separate line items.",
+                        "url": "https://manuals.example/front-brake-pads#pads-and-rotors",
                         "observed_at": "2026-12-02T10:00:00Z",
                         "topics": [
-                          "rental-mounting"
+                          "service-scope"
                         ]
                       }
                     ]
@@ -101,29 +101,29 @@
         }
       },
       {
-        "id": "apartment-guide",
-        "keyword": "bike rack for a rental apartment",
+        "id": "brake-catalog",
+        "keyword": "front brake pads",
         "country": "us",
         "surface": "google-ai-overview",
-        "topic": "Rental-friendly mounting",
-        "target_url": "https://cycle-storage.example/small-apartment-storage",
+        "topic": "Pads and rotors",
+        "target_url": "https://garage.example/catalog/brakes",
         "content_helper": {
-          "id": "coverage-apartment-guide",
+          "id": "coverage-brake-catalog",
           "synthetic": true,
-          "keyword": "bike rack for a rental apartment",
+          "keyword": "front brake pads",
           "country": "us",
           "observed_at": "2026-12-02T10:00:00Z",
           "response": {
             "topics": [
               {
-                "topic": "Rental-friendly mounting",
+                "topic": "Pads and rotors",
                 "serp_date": "2026-12-01",
                 "avg_score": 96,
                 "pages": [
-                  { "url": "https://rack-guide.example/renters", "position": 1, "score": 96 }
+                  { "url": "https://service.example/guides/front-brake-pads", "position": 1, "score": 96 }
                 ],
                 "target": {
-                  "url": "https://cycle-storage.example/small-apartment-storage",
+                  "url": "https://garage.example/catalog/brakes",
                   "score": 35
                 }
               }
@@ -145,37 +145,37 @@
             "kind": "provider_pair",
             "provider": "synthetic-report",
             "surface": "bing-copilot",
-            "keyword": "bike rack for a rental apartment",
+            "keyword": "front brake pads",
             "country": "us",
             "observed_at": "2026-12-02T10:00:00Z",
-            "url": "https://cycle-storage.example/small-apartment-storage"
+            "url": "https://garage.example/catalog/brakes"
           }
         ]
       },
       {
-        "id": "wall-rack",
-        "keyword": "bike rack for a rental apartment",
+        "id": "front-rotors",
+        "keyword": "front brake pads",
         "country": "us",
         "surface": "google-ai-overview",
-        "topic": "Rental-friendly mounting",
-        "target_url": "https://cycle-storage.example/wall-rack",
+        "topic": "Pads and rotors",
+        "target_url": "https://garage.example/guides/front-rotors",
         "content_helper": {
-          "id": "coverage-wall-rack",
+          "id": "coverage-front-rotors",
           "synthetic": true,
-          "keyword": "bike rack for a rental apartment",
+          "keyword": "front brake pads",
           "country": "us",
           "observed_at": "2026-12-02T10:00:00Z",
           "response": {
             "topics": [
               {
-                "topic": "Rental-friendly mounting",
+                "topic": "Pads and rotors",
                 "serp_date": "2026-12-01",
                 "avg_score": 82,
                 "pages": [
-                  { "url": "https://bike-and-home.example/storage", "position": 2, "score": 82 }
+                  { "url": "https://parts.example/catalog/brakes", "position": 2, "score": 82 }
                 ],
                 "target": {
-                  "url": "https://cycle-storage.example/wall-rack",
+                  "url": "https://garage.example/guides/front-rotors",
                   "score": null
                 }
               }
@@ -184,14 +184,14 @@
         },
         "citation_evidence": [
           {
-            "id": "unavailable-wall-capture",
+            "id": "unavailable-rotor-capture",
             "kind": "saved_response",
             "provider": "synthetic-capture",
             "surface": "google-ai-overview",
-            "keyword": "bike rack for a rental apartment",
+            "keyword": "front brake pads",
             "country": "us",
             "observed_at": "2026-12-02T10:00:00Z",
-            "capture_ref": "https://captures.example/wall-rack-us",
+            "capture_ref": "https://captures.example/front-rotors-us",
             "feature": {
               "state": "unknown"
             }

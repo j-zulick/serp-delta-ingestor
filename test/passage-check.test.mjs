@@ -8,7 +8,7 @@ const read = name => JSON.parse(readFileSync(new URL("../fixtures/" + name + ".j
 const { citation_triage: fixture } = read("citation-triage");
 const recordings = read("jev-recorded");
 const load = () => import("../src/passage-check.mjs");
-const claim = "The freestanding rack sits on the floor and needs no wall screws for installation.";
+const claim = "The synthetic service record lists front brake pads and rotors as separate line items.";
 
 function cli(args, env = {}) {
   const base = { ...process.env };
@@ -54,7 +54,7 @@ test("on, with support: the proposal stands and the request mirrors PageVet's Je
   assert.equal(proposal.item.approval.status, "pending_human_review");
   assert.deepEqual(proposal.passage_check, {
     model: "typesafe/jev-1.14", threshold: 0.5, source: "live", outcome: "supported",
-    sections: [{ heading: "Installation", probability: 0.91 }],
+    sections: [{ heading: "Pads and rotors", probability: 0.91 }],
   });
   assert.equal(Object.hasOwn(investigate, "passage_check") || Object.hasOwn(hold, "passage_check"), false);
   assert.equal(calls.length, 1);
@@ -100,7 +100,7 @@ test("on, with no answer, an error or a timeout: the proposal holds as unavailab
     const ask = openRouterJev({ apiKey: "test-only", fetchImpl, timeoutMs: 25 });
     const [row] = (await checkPassages(reviewCitationTriage(fixture), { ask })).cases;
     assert.deepEqual([row.decision, row.reason, row.item], ["hold", "passage_check_unavailable", null]);
-    assert.deepEqual(row.passage_check.sections, [{ heading: "Installation", probability: null }]);
+    assert.deepEqual(row.passage_check.sections, [{ heading: "Pads and rotors", probability: null }]);
   }
 });
 

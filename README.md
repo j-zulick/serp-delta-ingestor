@@ -24,7 +24,7 @@ All demo data is fictional. No credentials, network or event database required.
 
 ## Decide whether an AI citation deserves an edit
 
-An editor reviewing a bike-storage page can compare its saved Ahrefs AI Content Helper topic score with the competitor average, then inspect the citation and source passage before changing the copy. The synthetic demo yields one proposed edit, one lead to investigate, and one hold.
+An editor reviewing a fictional guide to front brake pads can compare its saved Ahrefs AI Content Helper topic score with the competitor average, then inspect the citation and source passage before changing the copy. The synthetic demo yields one proposed edit, one lead to investigate, and one hold.
 
 ```sh
 npm run agent --silent -- fixtures/citation-triage.json > triage-receipt.json

@@ -31,7 +31,7 @@ test("saved citation, provider lead and unavailable score lead to different deci
 
 test("coverage has to match the target and be contemporaneous with the review", () => {
   assert.equal(editCase(row => { row.content_helper.country = "gb"; }).reason, "coverage_context_mismatch");
-  assert.equal(editCase(row => { row.content_helper.response.topics[0].target.url = "https://cycle-storage.example/other"; }).reason,
+  assert.equal(editCase(row => { row.content_helper.response.topics[0].target.url = "https://garage.example/other"; }).reason,
     "coverage_context_mismatch");
   assert.equal(editCase(row => { row.content_helper.response.topics[0].serp_date = "2026-10-02"; }).reason, "coverage_stale");
   assert.equal(editCase(row => { row.content_helper.response.topics[0].serp_date = "2026-12-03"; }).reason, "coverage_stale");

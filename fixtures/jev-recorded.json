@@ -5,19 +5,19 @@
   "scenarios": {
     "supporting": [
       {
-        "case_id": "freestanding-rack",
-        "heading": "Installation",
-        "claim": "The freestanding rack sits on the floor and needs no wall screws for installation.",
-        "passage": "The freestanding rack sits on the floor and needs no wall screws for installation.",
+        "case_id": "front-brake-pads",
+        "heading": "Pads and rotors",
+        "claim": "The synthetic service record lists front brake pads and rotors as separate line items.",
+        "passage": "The synthetic service record lists front brake pads and rotors as separate line items.",
         "response": { "answers": { "supported": { "noul": 0.93 } } }
       }
     ],
     "not_supporting": [
       {
-        "case_id": "freestanding-rack",
-        "heading": "Installation",
-        "claim": "The freestanding rack sits on the floor and needs no wall screws for installation.",
-        "passage": "The freestanding rack sits on the floor and needs no wall screws for installation.",
+        "case_id": "front-brake-pads",
+        "heading": "Pads and rotors",
+        "claim": "The synthetic service record lists front brake pads and rotors as separate line items.",
+        "passage": "The synthetic service record lists front brake pads and rotors as separate line items.",
         "response": { "answers": { "supported": { "noul": 0.12 } } }
       }
     ]
