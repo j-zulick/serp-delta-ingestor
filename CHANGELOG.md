@@ -1,7 +1,3 @@
-# Unreleased
-
-- Use a fictional front brake pad guide for AI citation triage and both recorded passage checks.
-
 # 1.5.0
 
 [Try the decision brief and operator guide](https://github.com/j-zulick/serp-delta-ingestor/blob/v1.5.0/docs/operations.md) with `npm run operations` on Node.js 22 or later.
@@ -33,7 +29,7 @@ The examples demonstrate software behavior. Live analytics, live OpenSearch inde
 # 1.2.0
 
 - Compare saved Ahrefs AI Content Helper topic scores with the evidence an editor would need to revise an exact page.
-- Show a proposed edit, an investigation lead, and a coverage hold in the keyless brake-pad demo. Use the same triage input through CLI and MCP.
+- Show a proposed edit, an investigation lead, and a coverage hold in the keyless bike-storage demo. Use the same triage input through CLI and MCP.
 - Export and replay a local editorial decision tied to the current and proposed copy, saved citation, coverage record, and supporting passage.
 
 # 1.1.0
