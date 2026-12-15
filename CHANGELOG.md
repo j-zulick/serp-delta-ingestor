@@ -47,7 +47,7 @@ The examples demonstrate software behavior. Live analytics, live OpenSearch inde
 
 # 0.4.0
 
-- Add a keyless brake-pad case study based on an attributed Ahrefs observation and synthetic replay captures.
+- Add a fictional case study of a brake-pad guide with a keyless replay of synthetic captures.
 - Match configured People Also Ask and related-search opportunities to saved captures and show their editorial dispositions.
 - Preserve supported before-and-after copy and report the observations behind each opportunity in the portable packet.
 - Package and verify the intended release version from the tested main commit.

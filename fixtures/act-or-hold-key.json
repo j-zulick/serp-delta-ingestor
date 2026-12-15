@@ -1,7 +1,7 @@
 {
   "schema": "serp-delta-act-or-hold-key/1",
   "blind_input": "fixtures/act-or-hold-exercise.json",
-  "origin": "Independently authored synthetic exercise. Every page, record, score and capture is invented. No Ahrefs call, interview or private screenshot was used.",
+  "origin": "This exercise is invented and uses no Ahrefs data.",
   "frozen": {
     "editorial_question": "Can I replace front brake pads without replacing the rotors?",
     "market": "us",

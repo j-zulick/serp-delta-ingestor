@@ -71,7 +71,7 @@
           ],
           "related": [
             "front brake pads model selector",
-            "bicycle brake pads"
+            "motorcycle brake pads"
           ]
         }
       },
@@ -114,7 +114,7 @@
           ],
           "related": [
             "front brake pads model selector",
-            "bicycle brake pads"
+            "motorcycle brake pads"
           ]
         }
       },
@@ -386,7 +386,7 @@
           },
           {
             "kind": "related_search",
-            "text": "bicycle brake pads",
+            "text": "motorcycle brake pads",
             "fit": "out_of_scope",
             "rationale": "The page is about car brake pads."
           }

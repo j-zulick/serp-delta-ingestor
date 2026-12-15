@@ -1,8 +1,8 @@
-# How a brake-pad page became an AI Overview source
+# Fictional case study of a brake-pad guide in AI Overview
 
-In an author-reported observation from a private Ahrefs SERP Overview screenshot for the Google query **brakes**, AutoZone’s brake-pad page appeared organically on November 20, 2026. On November 26, the page appeared in both organic results and AI Overview sources. The two observations show the page’s recorded visibility on those dates. Establishing persistence or the effect of an edit requires additional evidence. The People Also Ask boxes were collapsed in the screenshot.
+A fictional parts retailer publishes a guide at `garage.example/guides/front-brake-pads`. In the first synthetic capture for **front brake pads**, the guide ranks first in organic results. In the follow-up captures, it keeps that rank and appears as an AI Overview source. These captures cannot tell us whether an edit caused the citation or how long it lasted. All dates are illustrative.
 
-The keyless replay uses synthetic captures and a synthetic page. Each follow-up shows the demo page as an AI Overview source while its organic rank stays the same. The demo includes the supplied front brake pads keyword and three editorial questions. The proposed edit cites a synthetic service record that lists pads and rotors as separate line items. The price question stays on hold until there is a current estimate for the vehicle and market that states whether labor and rotors are included. The safety question stays on hold until authoritative guidance addresses the vehicle and the reported symptoms. A bicycle brake-pad related search is excluded, and a separate capture with unknown AI Overview coverage stays held.
+The keyless replay uses synthetic data only. It covers three editorial questions. The proposed edit cites a synthetic service record that lists pads and rotors as separate line items. The price question stays on hold until there is a current estimate for the vehicle and market that states whether labor and rotors are included. The safety question stays on hold until authoritative guidance addresses the vehicle and the reported symptoms. The replay excludes an out-of-scope related search and holds a separate capture because its AI Overview coverage is unknown.
 
 ## Where Ahrefs MCP fits
 
@@ -18,9 +18,9 @@ Open [the dashboard](../dashboard/index.html), choose **Brake-pad case study**, 
 
 ## Act-or-hold exercise
 
-This compact exercise was written independently for this case study. Every page, score, capture and shop record in it is fictional. It does not use the private screenshot, call Ahrefs, or record a real editor. The November 20 and 26 screenshot observations above remain author-reported historical context.
+Every page, score, capture and shop record in this exercise is fictional. The exercise uses no Ahrefs data and records no real editor’s decisions.
 
-**Frozen inputs.** Both packets ask the same editorial question: *Can I replace front brake pads without replacing the rotors?* They target the U.S. market, the keyword **front brake pads**, the Google AI Overview surface, and the page `https://garage.example/guides/front-brake-pads` at revision `exercise-r1`. The current copy in the **Pads and rotors** section reads “Pads and rotors are usually replaced together.” Evidence comes from source `fictional-shop-records`, observed November 30, 2026, and the review time is December 3, 2026 07:00 UTC. In both packets, the saved capture lists the exact target URL, and the target topic score (31) trails the competitor average (68). One competitor score is missing and stays unknown.
+**Frozen inputs.** Both packets ask the same editorial question: *Can I replace front brake pads without replacing the rotors?* They target the U.S. market, the keyword **front brake pads**, the AI Overview surface, and the page `https://garage.example/guides/front-brake-pads` at revision `exercise-r1`. The current copy in the **Pads and rotors** section reads “Pads and rotors are usually replaced together.” The illustrative timeline starts with an observation of `fictional-shop-records` on November 30, 2026, followed by review on December 3, 2026 at 07:00 UTC. In both packets, the saved capture lists the exact target URL, and the target topic score (31) trails the competitor average (68). One competitor score is missing and stays unknown.
 
 **One material difference.** Each packet contains a catalog line saying pads and rotors are sold separately and a matching sentence for a different vehicle. The engine ignores the out-of-scope sentence. Only one packet also contains a rotor measurement for the same vehicle. Otherwise, the two packets are identical apart from their case IDs.
 

@@ -24,7 +24,7 @@ All demo data is fictional. No credentials, network or event database required.
 
 ## Decide whether an AI citation deserves an edit
 
-An editor reviewing a fictional guide to front brake pads can compare its saved Ahrefs AI Content Helper topic score with the competitor average, then inspect the citation and source passage before changing the copy. The synthetic demo yields one proposed edit, one lead to investigate, and one hold.
+An editor reviewing a fictional guide to front brake pads can compare its synthetic topic score with the competitor average, then inspect the citation and source passage before changing the copy. The synthetic demo yields one proposed edit, one lead to investigate, and one hold.
 
 ```sh
 npm run agent --silent -- fixtures/citation-triage.json > triage-receipt.json
@@ -63,7 +63,7 @@ The receipt records the model, threshold, source and each section’s probabilit
 
 ## Brake-pad case study
 
-In an author-reported Ahrefs observation from a private screenshot for **brakes**, AutoZone’s brake-pad page appeared organically on November 20, 2026, and appeared in both organic results and AI Overview sources on November 26. Run the keyless synthetic replay to see a cited editorial proposal alongside excluded and held questions. [Case study and Ahrefs MCP handoff](docs/brake-pad-case-study.md)
+In this fictional case study, the parts retailer at `garage.example` ranks first for **front brake pads**. Its guide later appears as an AI Overview source while its organic rank stays the same. Run the synthetic replay to see which edits the evidence supports and which questions stay on hold. [Case study and Ahrefs MCP handoff](docs/brake-pad-case-study.md)
 
 ```sh
 npm run agent --silent -- fixtures/brake-pad-case.json > brake-pad-receipt.json
