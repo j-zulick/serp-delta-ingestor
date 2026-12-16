@@ -232,7 +232,7 @@ const test = `<script type="module">
   function verifyTriage() {
     const proposal = report.querySelector('[data-triage-decision="propose_edit"]');
     require(report.dataset.status === "triage_ready" && proposal?.textContent.includes("synthetic"), "synthetic proposal");
-    require(proposal.querySelector('a[href="https://captures.example/rental-bikes-us"]'), "saved capture can be traced");
+    require(proposal.querySelector('a[href="https://captures.example/front-brake-pads-us"]'), "saved capture can be traced");
     require(proposal.querySelector("details").textContent.includes("Rank 2 · 80"), "competing page score is visible");
     const investigate = report.querySelector('[data-triage-decision="investigate"]');
     const hold = report.querySelector('[data-triage-decision="hold"]');
