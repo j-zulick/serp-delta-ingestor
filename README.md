@@ -4,7 +4,7 @@ SERP Delta helps SEO leads and editors decide whether to expand a page change, i
 
 ## What if traffic falls but qualified visits rise?
 
-**[Download the investigation dashboard](https://github.com/j-zulick/serp-delta-ingestor/releases/download/v1.5.0/search-intelligence-dashboard.html)** · [Example input](https://github.com/j-zulick/serp-delta-ingestor/releases/download/v1.5.0/example-investigation.json) · [How the study works](docs/intelligence.md)
+**[Download the investigation dashboard](https://github.com/j-zulick/serp-delta-ingestor/releases/download/v1.5.1/search-intelligence-dashboard.html)** · [Example input](https://github.com/j-zulick/serp-delta-ingestor/releases/download/v1.5.0/example-investigation.json) · [How the study works](docs/intelligence.md)
 
 Open the downloaded HTML in a browser and expand the seven explanations. In this fictional brake-pad study, two redesigned pages lost 20 clicks per page per day while two comparison pages lost 2. Qualified organic sessions on the redesigned pages rose from 8 to 10 per day. The team pauses expansion and checks lead quality before deciding on a rollback. One missing AI capture leaves the citation question open.
 

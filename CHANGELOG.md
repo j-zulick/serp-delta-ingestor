@@ -1,3 +1,13 @@
+# 1.5.1
+
+[Download the investigation dashboard](https://github.com/j-zulick/serp-delta-ingestor/releases/download/v1.5.1/search-intelligence-dashboard.html) and open it in a browser.
+
+- The examples and citation-triage demo now use a fictional automotive page.
+- The brake-pad case study uses an invented retailer and synthetic data only.
+- The packaged dashboard check follows the new example.
+- CI tests Node 22 and 26 before release and pins actions by SHA.
+- No application code or decision logic changed.
+
 # 1.5.0
 
 [Try the decision brief and operator guide](https://github.com/j-zulick/serp-delta-ingestor/blob/v1.5.0/docs/operations.md) with `npm run operations` on Node.js 22 or later.
